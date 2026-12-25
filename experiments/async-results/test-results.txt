@@ -1,0 +1,23 @@
+test_artifact_not_reopened_from_untrusted_source_path (test_arena.AsyncResultsTests.test_artifact_not_reopened_from_untrusted_source_path) ... ok
+test_challenge_no_improvement_fails (test_arena.AsyncResultsTests.test_challenge_no_improvement_fails) ... ok
+test_challenge_preserves_other_accepted_item (test_arena.AsyncResultsTests.test_challenge_preserves_other_accepted_item) ... ok
+test_cheaper_out_of_scope_rejected (test_arena.AsyncResultsTests.test_cheaper_out_of_scope_rejected) ... ok
+test_concurrent_duplicate_submits_single_effect (test_arena.AsyncResultsTests.test_concurrent_duplicate_submits_single_effect) ... ok
+test_contract_tampering_rejected (test_arena.AsyncResultsTests.test_contract_tampering_rejected) ... ok
+test_idempotent_and_conflicting_submission (test_arena.AsyncResultsTests.test_idempotent_and_conflicting_submission) ... ok
+test_integrity_mismatch_rejected (test_arena.AsyncResultsTests.test_integrity_mismatch_rejected) ... ok
+test_malformed_or_duplicate_keys_rejected_by_evaluator (test_arena.AsyncResultsTests.test_malformed_or_duplicate_keys_rejected_by_evaluator) ... ok
+test_no_overwrite_existing_db (test_arena.AsyncResultsTests.test_no_overwrite_existing_db) ... ok
+test_overdraw_wrong_item_and_boolean_fail (test_arena.AsyncResultsTests.test_overdraw_wrong_item_and_boolean_fail) ... ok
+test_repeated_evaluation_and_selection (test_arena.AsyncResultsTests.test_repeated_evaluation_and_selection) ... ok
+test_stale_before_evaluation (test_arena.AsyncResultsTests.test_stale_before_evaluation) ... ok
+test_stale_challenge_cannot_promote (test_arena.AsyncResultsTests.test_stale_challenge_cannot_promote) ... ok
+test_stored_score_tampering_cannot_promote (test_arena.AsyncResultsTests.test_stored_score_tampering_cannot_promote) ... ok
+test_submission_is_not_evaluation (test_arena.AsyncResultsTests.test_submission_is_not_evaluation) ... ok
+test_three_async_candidates (test_arena.AsyncResultsTests.test_three_async_candidates) ... ok
+test_wrong_revision_rejected (test_arena.AsyncResultsTests.test_wrong_revision_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 8.697s
+
+OK
