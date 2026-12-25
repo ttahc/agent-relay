@@ -1,0 +1,520 @@
+{
+  "scope": "prebuilt synthetic inventory artifacts; no models, real platform or production ledger",
+  "python": "3.13.5",
+  "contract": {
+    "contract_sha": "39775fe914f9f87cde625a7db035119c4c7148f88c1ffc05a89d12902d9b8a4f",
+    "status": "INITIALIZED"
+  },
+  "first_evaluations": [
+    {
+      "cost": 19,
+      "findings": [
+        "washer: demand not met"
+      ],
+      "id": "c",
+      "items": {
+        "bolt": {
+          "expected": 5,
+          "observed": 5
+        },
+        "washer": {
+          "expected": 4,
+          "observed": 3
+        }
+      },
+      "status": "FAIL"
+    },
+    {
+      "cost": 13,
+      "findings": [
+        "washer: demand not met"
+      ],
+      "id": "b",
+      "items": {
+        "bolt": {
+          "expected": 5,
+          "observed": 5
+        },
+        "washer": {
+          "expected": 4,
+          "observed": 3
+        }
+      },
+      "status": "FAIL"
+    },
+    {
+      "cost": 37,
+      "findings": [],
+      "id": "a",
+      "items": {
+        "bolt": {
+          "expected": 5,
+          "observed": 5
+        },
+        "washer": {
+          "expected": 4,
+          "observed": 4
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "baseline_selection": {
+    "cost": 37,
+    "status": "SELECTED",
+    "winner": "a"
+  },
+  "challenge_evaluations": [
+    {
+      "cost": 14,
+      "findings": [
+        "out-of-scope modification"
+      ],
+      "id": "scope_violation",
+      "items": {
+        "bolt": {
+          "expected": 5,
+          "observed": 5
+        },
+        "washer": {
+          "expected": 4,
+          "observed": 4
+        }
+      },
+      "status": "FAIL"
+    },
+    {
+      "cost": 29,
+      "findings": [],
+      "id": "old",
+      "items": {
+        "bolt": {
+          "expected": 5,
+          "observed": 5
+        },
+        "washer": {
+          "expected": 4,
+          "observed": 4
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "cost": 22,
+      "findings": [],
+      "id": "challenge",
+      "items": {
+        "bolt": {
+          "expected": 5,
+          "observed": 5
+        },
+        "washer": {
+          "expected": 4,
+          "observed": 4
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "new_selection": {
+    "cost": 22,
+    "status": "SELECTED",
+    "winner": "challenge"
+  },
+  "final": {
+    "candidates": [
+      {
+        "eligible": true,
+        "evaluation": {
+          "cost": 37,
+          "findings": [],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 4
+            }
+          },
+          "status": "PASS"
+        },
+        "id": "a",
+        "parent": null,
+        "scope": null,
+        "sha256": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30"
+      },
+      {
+        "eligible": false,
+        "evaluation": {
+          "cost": 13,
+          "findings": [
+            "washer: demand not met"
+          ],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 3
+            }
+          },
+          "status": "FAIL"
+        },
+        "id": "b",
+        "parent": null,
+        "scope": null,
+        "sha256": "36db721ab2c1a9eef1cb67921c9082262a2c81b10f30efd5fb29ef952f7efbda"
+      },
+      {
+        "eligible": false,
+        "evaluation": {
+          "cost": 19,
+          "findings": [
+            "washer: demand not met"
+          ],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 3
+            }
+          },
+          "status": "FAIL"
+        },
+        "id": "c",
+        "parent": null,
+        "scope": null,
+        "sha256": "5ae2fb81d3dad561ecd58d9a41ea72adf8d279b81087e8c79cfeda28bc9fc42c"
+      },
+      {
+        "eligible": true,
+        "evaluation": {
+          "cost": 22,
+          "findings": [],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 4
+            }
+          },
+          "status": "PASS"
+        },
+        "id": "challenge",
+        "parent": "a",
+        "scope": "bolt",
+        "sha256": "14fcd801565d2aa0d7b7c0d883d174375dab169b9c03df050a02360c65821a7a"
+      },
+      {
+        "eligible": false,
+        "evaluation": {
+          "cost": 29,
+          "findings": [],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 4
+            }
+          },
+          "status": "PASS"
+        },
+        "id": "old",
+        "parent": "a",
+        "scope": "washer",
+        "sha256": "cb19db5714cbe68bf363c91b74fe39c1c8c4f116da1773413adee6a0e21486c3"
+      },
+      {
+        "eligible": false,
+        "evaluation": {
+          "cost": 14,
+          "findings": [
+            "out-of-scope modification"
+          ],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 4
+            }
+          },
+          "status": "FAIL"
+        },
+        "id": "scope_violation",
+        "parent": "a",
+        "scope": "bolt",
+        "sha256": "4c36b941d6305f2d885d5a9f068d5cd01c69046f466e007395af778cfcf62c52"
+      }
+    ],
+    "contract_sha": "39775fe914f9f87cde625a7db035119c4c7148f88c1ffc05a89d12902d9b8a4f",
+    "task_id": "synthetic-inventory-001",
+    "winner": "challenge"
+  },
+  "repeat_selection": {
+    "cost": 22,
+    "status": "UNCHANGED",
+    "winner": "challenge"
+  },
+  "audit": [
+    {
+      "kind": "task_initialized",
+      "payload": {
+        "contract_sha": "39775fe914f9f87cde625a7db035119c4c7148f88c1ffc05a89d12902d9b8a4f",
+        "task_id": "synthetic-inventory-001"
+      },
+      "seq": 1
+    },
+    {
+      "kind": "submitted",
+      "payload": {
+        "actor_label": "platform-2",
+        "contract_sha": "39775fe914f9f87cde625a7db035119c4c7148f88c1ffc05a89d12902d9b8a4f",
+        "id": "b",
+        "parent": null,
+        "scope": null,
+        "sha256": "36db721ab2c1a9eef1cb67921c9082262a2c81b10f30efd5fb29ef952f7efbda"
+      },
+      "seq": 2
+    },
+    {
+      "kind": "submitted",
+      "payload": {
+        "actor_label": "platform-1",
+        "contract_sha": "39775fe914f9f87cde625a7db035119c4c7148f88c1ffc05a89d12902d9b8a4f",
+        "id": "a",
+        "parent": null,
+        "scope": null,
+        "sha256": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30"
+      },
+      "seq": 3
+    },
+    {
+      "kind": "submitted",
+      "payload": {
+        "actor_label": "platform-3",
+        "contract_sha": "39775fe914f9f87cde625a7db035119c4c7148f88c1ffc05a89d12902d9b8a4f",
+        "id": "c",
+        "parent": null,
+        "scope": null,
+        "sha256": "5ae2fb81d3dad561ecd58d9a41ea72adf8d279b81087e8c79cfeda28bc9fc42c"
+      },
+      "seq": 4
+    },
+    {
+      "kind": "evaluated",
+      "payload": {
+        "id": "c",
+        "result": {
+          "cost": 19,
+          "findings": [
+            "washer: demand not met"
+          ],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 3
+            }
+          },
+          "status": "FAIL"
+        },
+        "sha256": "5ae2fb81d3dad561ecd58d9a41ea72adf8d279b81087e8c79cfeda28bc9fc42c"
+      },
+      "seq": 5
+    },
+    {
+      "kind": "evaluated",
+      "payload": {
+        "id": "b",
+        "result": {
+          "cost": 13,
+          "findings": [
+            "washer: demand not met"
+          ],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 3
+            }
+          },
+          "status": "FAIL"
+        },
+        "sha256": "36db721ab2c1a9eef1cb67921c9082262a2c81b10f30efd5fb29ef952f7efbda"
+      },
+      "seq": 6
+    },
+    {
+      "kind": "evaluated",
+      "payload": {
+        "id": "a",
+        "result": {
+          "cost": 37,
+          "findings": [],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 4
+            }
+          },
+          "status": "PASS"
+        },
+        "sha256": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30"
+      },
+      "seq": 7
+    },
+    {
+      "kind": "selected",
+      "payload": {
+        "cost": 37,
+        "old": null,
+        "sha256": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+        "winner": "a"
+      },
+      "seq": 8
+    },
+    {
+      "kind": "submitted",
+      "payload": {
+        "actor_label": "platform-3",
+        "contract_sha": "39775fe914f9f87cde625a7db035119c4c7148f88c1ffc05a89d12902d9b8a4f",
+        "id": "old",
+        "parent": "a",
+        "scope": "washer",
+        "sha256": "cb19db5714cbe68bf363c91b74fe39c1c8c4f116da1773413adee6a0e21486c3"
+      },
+      "seq": 9
+    },
+    {
+      "kind": "submitted",
+      "payload": {
+        "actor_label": "platform-2",
+        "contract_sha": "39775fe914f9f87cde625a7db035119c4c7148f88c1ffc05a89d12902d9b8a4f",
+        "id": "scope_violation",
+        "parent": "a",
+        "scope": "bolt",
+        "sha256": "4c36b941d6305f2d885d5a9f068d5cd01c69046f466e007395af778cfcf62c52"
+      },
+      "seq": 10
+    },
+    {
+      "kind": "submitted",
+      "payload": {
+        "actor_label": "platform-4",
+        "contract_sha": "39775fe914f9f87cde625a7db035119c4c7148f88c1ffc05a89d12902d9b8a4f",
+        "id": "challenge",
+        "parent": "a",
+        "scope": "bolt",
+        "sha256": "14fcd801565d2aa0d7b7c0d883d174375dab169b9c03df050a02360c65821a7a"
+      },
+      "seq": 11
+    },
+    {
+      "kind": "evaluated",
+      "payload": {
+        "id": "scope_violation",
+        "result": {
+          "cost": 14,
+          "findings": [
+            "out-of-scope modification"
+          ],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 4
+            }
+          },
+          "status": "FAIL"
+        },
+        "sha256": "4c36b941d6305f2d885d5a9f068d5cd01c69046f466e007395af778cfcf62c52"
+      },
+      "seq": 12
+    },
+    {
+      "kind": "evaluated",
+      "payload": {
+        "id": "old",
+        "result": {
+          "cost": 29,
+          "findings": [],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 4
+            }
+          },
+          "status": "PASS"
+        },
+        "sha256": "cb19db5714cbe68bf363c91b74fe39c1c8c4f116da1773413adee6a0e21486c3"
+      },
+      "seq": 13
+    },
+    {
+      "kind": "evaluated",
+      "payload": {
+        "id": "challenge",
+        "result": {
+          "cost": 22,
+          "findings": [],
+          "items": {
+            "bolt": {
+              "expected": 5,
+              "observed": 5
+            },
+            "washer": {
+              "expected": 4,
+              "observed": 4
+            }
+          },
+          "status": "PASS"
+        },
+        "sha256": "14fcd801565d2aa0d7b7c0d883d174375dab169b9c03df050a02360c65821a7a"
+      },
+      "seq": 14
+    },
+    {
+      "kind": "selected",
+      "payload": {
+        "cost": 22,
+        "old": "a",
+        "sha256": "14fcd801565d2aa0d7b7c0d883d174375dab169b9c03df050a02360c65821a7a",
+        "winner": "challenge"
+      },
+      "seq": 15
+    }
+  ]
+}
