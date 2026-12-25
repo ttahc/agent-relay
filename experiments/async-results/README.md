@@ -12,7 +12,7 @@ python -B demo.py
 python -B -m unittest -v test_arena
 ```
 
-demo 在独立临时目录中初始化单任务研究账本，使用多个独立 CLI 进程按非同步顺序提交预制合成结果，随后评估、选取、挑战和再次选取。测试启动独立真实 CLI 进程并验证返回值和持久化回执；其中有同 ID 两个并发提交的测试。无需联网、模型调用或生产服务。首次运行：Debian 云端 Python 3.13.5，18/18 通过，[完整输出](test-results.txt)，[实际 demo 结果](demo-results.json)。
+demo 在独立临时目录中初始化单任务研究账本，使用多个独立 CLI 进程按非同步顺序提交预制合成结果，随后评估、选取、挑战和再次选取。测试启动独立真实 CLI 进程并验证返回值和持久化回执；其中有同 ID 两个并发提交的测试。无需联网、模型调用或生产服务。首次运行：Debian 云端 Python 3.13.5，18/18 通过，[完整输出](test-results.txt)，[实际 demo 结果](demo-results.json)。独立 [GitHub Actions 公共 Linux runner #1](https://github.com/ttahc/agent-relay/actions/runs/51752239075) 也实际通过 18/18，demo 选取一致；日志中测试耗时 3.859 秒。CI 仅在研究分支相关路径变更触发、只读权限、5 分钟上限。
 
 ## 最小契约与流程
 
