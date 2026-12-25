@@ -58,4 +58,14 @@ python arena.py --db trial.db audit
 
 下一步应以同一任务比较普通手工交付、完整独立比拼和适量局部挑战，实测用户操作、AI 成本/额度、验收质量和返工，然后决定是否将该模块接入现有 Relay。当前仅说明策略与接口可运行；未实际启动 Codex、Qoder 或其他模型，也不宣称降低实际模型成本或证明生产规模的效果。
 
+## 三方式脚本对比
+
+[对比报告](comparison-report.md) 与 [实际结果](comparison-results.json) 使用同一 `contract.json`、同一组六个 fixture 和同一 `arena.grade()` 验收器，对比普通 Git + 脚本化人工验收、完整独立比拼和局部挑战；[compare.py](compare.py) 可复现，[test_compare.py](test_compare.py) 校验行为。它只测量脚本化流程的步骤、人工判定点、拒绝/返工、最终质量与本机墙钟耗时；成果仍是预置 fixture，审核者是脚本替身，合同成本是虚构单位，**不包含真实模型额度/成本或真实人工耗时**，也不宣称模型成本节省。
+
+```sh
+cd experiments/async-results
+python -B compare.py > comparison-results.json
+python -B -m unittest -v test_arena test_compare
+```
+
 参考：[Agentless](https://github.com/OpenAutoCoder/Agentless)、[SWE-bench](https://github.com/SWE-bench/SWE-bench/blob/main/docs/guides/evaluation.md)、[OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve)、[Qwen Code Agent Arena](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/arena.md)、[Handover](https://github.com/abhid1234/handover)。独立评优、修复、可移植交接都有相邻成果，本实验不宣称首创。

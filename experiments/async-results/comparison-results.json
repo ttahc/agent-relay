@@ -1,0 +1,428 @@
+{
+  "artifact_files": [
+    "01-baseline.json",
+    "02-missing.json",
+    "03-regression.json",
+    "04-challenge.json",
+    "05-scope-change.json",
+    "06-stale-candidate.json"
+  ],
+  "contract_sha": "39775fe914f9f87cde625a7db035119c4c7148f88c1ffc05a89d12902d9b8a4f",
+  "environment": {
+    "platform": "Linux",
+    "python": "3.12.16"
+  },
+  "measured_vs_simulated": {
+    "measured": [
+      "acceptance outcomes recomputed with arena.grade",
+      "semantic step counts and subprocess command counts",
+      "wall time of scripted runs on this machine",
+      "git repository state and arena SQLite state"
+    ],
+    "simulated_or_assumed": [
+      "the six artifacts are prebuilt fixtures, not model outputs",
+      "reviewer and acceptance policy are scripted stand-ins, not human timing or error rates",
+      "contract cost units are synthetic, not money or model tokens",
+      "quicklook reviewer is a simulated manual shortcut, not a measured human error rate"
+    ]
+  },
+  "methods": {
+    "git-manual": {
+      "accepted_history": [
+        {
+          "cost": 37,
+          "id": "01-baseline",
+          "trusted": "PASS"
+        },
+        {
+          "cost": 22,
+          "id": "04-challenge",
+          "trusted": "PASS"
+        },
+        {
+          "cost": 14,
+          "id": "05-scope-change",
+          "trusted": "PASS"
+        }
+      ],
+      "artifacts_used": [
+        "01-baseline.json",
+        "02-missing.json",
+        "03-regression.json",
+        "04-challenge.json",
+        "05-scope-change.json",
+        "06-stale-candidate.json"
+      ],
+      "command_count": 33,
+      "description": "plain Git branches/commits plus scripted reviewer; accepts a delivery only when full trusted criteria pass and cost strictly improves",
+      "elapsed_ms": 80.5,
+      "erroneous_acceptances": 0,
+      "evaluations": {
+        "01-baseline": {
+          "accepted": true,
+          "cost": 37,
+          "findings": [],
+          "status": "PASS"
+        },
+        "02-missing": {
+          "accepted": false,
+          "cost": 13,
+          "findings": [
+            "washer: demand not met"
+          ],
+          "status": "FAIL"
+        },
+        "03-regression": {
+          "accepted": false,
+          "cost": 19,
+          "findings": [
+            "washer: demand not met"
+          ],
+          "status": "FAIL"
+        },
+        "04-challenge": {
+          "accepted": true,
+          "cost": 22,
+          "findings": [],
+          "status": "PASS"
+        },
+        "05-scope-change": {
+          "accepted": true,
+          "cost": 14,
+          "findings": [],
+          "status": "PASS"
+        },
+        "06-stale-candidate": {
+          "accepted": false,
+          "cost": 29,
+          "findings": [],
+          "status": "PASS"
+        }
+      },
+      "final": {
+        "cost": 14,
+        "findings": [],
+        "id": "05-scope-change",
+        "status": "PASS"
+      },
+      "manual_intervention_breakdown": {
+        "delivery_reviews": 6,
+        "task_contract_definition": 1
+      },
+      "manual_interventions": 7,
+      "rejected_deliveries": [
+        "02-missing",
+        "03-regression",
+        "06-stale-candidate"
+      ],
+      "reviewer": "scripted-exact-criteria",
+      "rework_rounds": 0,
+      "simulated": false,
+      "step_count": 20,
+      "steps": [
+        "git:init repository with frozen contract",
+        "git:deliver 01-baseline on branch attempt/01-baseline",
+        "review 01-baseline -> ACCEPT (accepted)",
+        "git:merge 01-baseline into main",
+        "git:deliver 02-missing on branch attempt/02-missing",
+        "review 02-missing -> REJECT (acceptance failed: washer: demand not met)",
+        "git:return 02-missing for rework",
+        "git:deliver 03-regression on branch attempt/03-regression",
+        "review 03-regression -> REJECT (acceptance failed: washer: demand not met)",
+        "git:return 03-regression for rework",
+        "git:deliver 04-challenge on branch attempt/04-challenge",
+        "review 04-challenge -> ACCEPT (accepted)",
+        "git:merge 04-challenge into main",
+        "git:deliver 05-scope-change on branch attempt/05-scope-change",
+        "review 05-scope-change -> ACCEPT (accepted)",
+        "git:merge 05-scope-change into main",
+        "git:deliver 06-stale-candidate on branch attempt/06-stale-candidate",
+        "review 06-stale-candidate -> REJECT (not strictly cheaper than accepted result)",
+        "git:return 06-stale-candidate for rework",
+        "verify final trusted grade -> PASS cost=14"
+      ]
+    },
+    "independent-contest": {
+      "accepted_history": [
+        {
+          "cost": 14,
+          "id": "05-scope-change",
+          "trusted": "PASS"
+        }
+      ],
+      "artifacts_used": [
+        "01-baseline.json",
+        "02-missing.json",
+        "03-regression.json",
+        "04-challenge.json",
+        "05-scope-change.json",
+        "06-stale-candidate.json"
+      ],
+      "command_count": 15,
+      "description": "all six complete artifacts submitted/evaluated independently; machine selection picks the cheapest trusted PASS",
+      "elapsed_ms": 718.8,
+      "erroneous_acceptances": 0,
+      "evaluations": {
+        "01-baseline": {
+          "cost": 37,
+          "findings": [],
+          "status": "PASS"
+        },
+        "02-missing": {
+          "cost": 13,
+          "findings": [
+            "washer: demand not met"
+          ],
+          "status": "FAIL"
+        },
+        "03-regression": {
+          "cost": 19,
+          "findings": [
+            "washer: demand not met"
+          ],
+          "status": "FAIL"
+        },
+        "04-challenge": {
+          "cost": 22,
+          "findings": [],
+          "status": "PASS"
+        },
+        "05-scope-change": {
+          "cost": 14,
+          "findings": [],
+          "status": "PASS"
+        },
+        "06-stale-candidate": {
+          "cost": 29,
+          "findings": [],
+          "status": "PASS"
+        }
+      },
+      "final": {
+        "cost": 14,
+        "findings": [],
+        "id": "05-scope-change",
+        "status": "PASS"
+      },
+      "manual_intervention_breakdown": {
+        "per_candidate_manual_reviews": 0,
+        "task_contract_definition": 1
+      },
+      "manual_interventions": 1,
+      "rejected_deliveries": [
+        "02-missing",
+        "03-regression"
+      ],
+      "rework_rounds": 0,
+      "step_count": 16,
+      "steps": [
+        "init contract (sha=39775fe914f9)",
+        "submit 01-baseline as independent candidate",
+        "submit 02-missing as independent candidate",
+        "submit 03-regression as independent candidate",
+        "submit 04-challenge as independent candidate",
+        "submit 05-scope-change as independent candidate",
+        "submit 06-stale-candidate as independent candidate",
+        "evaluate 01-baseline -> PASS cost=37",
+        "evaluate 02-missing -> FAIL cost=13",
+        "evaluate 03-regression -> FAIL cost=19",
+        "evaluate 04-challenge -> PASS cost=22",
+        "evaluate 05-scope-change -> PASS cost=14",
+        "evaluate 06-stale-candidate -> PASS cost=29",
+        "select -> SELECTED winner=05-scope-change cost=14",
+        "status final winner=05-scope-change",
+        "verify selected artifact trusted grade -> PASS cost=14"
+      ],
+      "valid_not_selected": [
+        "01-baseline",
+        "04-challenge",
+        "06-stale-candidate"
+      ]
+    },
+    "scoped-challenge": {
+      "accepted_history": [
+        {
+          "cost": 37,
+          "id": "01-baseline",
+          "trusted": "PASS"
+        },
+        {
+          "cost": 22,
+          "id": "04-challenge",
+          "trusted": "PASS"
+        },
+        {
+          "cost": 14,
+          "id": "05-washer-challenge",
+          "trusted": "PASS"
+        }
+      ],
+      "artifacts_used": [
+        "01-baseline.json",
+        "02-missing.json",
+        "03-regression.json",
+        "04-challenge.json",
+        "05-scope-change.json",
+        "06-stale-candidate.json"
+      ],
+      "command_count": 20,
+      "description": "baseline accepted first; later candidates must declare one item scope on the current accepted baseline and strictly improve cost",
+      "elapsed_ms": 972.5,
+      "erroneous_acceptances": 0,
+      "evaluations": {
+        "01-baseline": {
+          "cost": 37,
+          "findings": [],
+          "status": "PASS"
+        },
+        "02-missing": {
+          "cost": 13,
+          "findings": [
+            "washer: demand not met"
+          ],
+          "status": "FAIL"
+        },
+        "03-regression": {
+          "cost": 19,
+          "findings": [
+            "washer: demand not met"
+          ],
+          "status": "FAIL"
+        },
+        "04-challenge": {
+          "cost": 22,
+          "findings": [],
+          "status": "PASS"
+        },
+        "05-scope-change": {
+          "cost": 14,
+          "findings": [
+            "out-of-scope modification"
+          ],
+          "status": "FAIL"
+        },
+        "05-washer-challenge": {
+          "cost": 14,
+          "findings": [],
+          "status": "PASS"
+        },
+        "06-stale-candidate": {
+          "cost": 29,
+          "findings": [],
+          "status": "PASS"
+        }
+      },
+      "final": {
+        "cost": 14,
+        "findings": [],
+        "id": "05-washer-challenge",
+        "status": "PASS"
+      },
+      "manual_intervention_breakdown": {
+        "per_candidate_manual_reviews": 0,
+        "task_contract_definition": 1
+      },
+      "manual_interventions": 1,
+      "rejected_deliveries": [
+        "02-missing",
+        "03-regression",
+        "05-scope-change",
+        "06-stale-candidate"
+      ],
+      "rework_rounds": 1,
+      "step_count": 22,
+      "steps": [
+        "init contract (sha=39775fe914f9)",
+        "submit 01-baseline",
+        "submit 02-missing",
+        "submit 03-regression",
+        "evaluate 01-baseline -> PASS cost=37",
+        "evaluate 02-missing -> FAIL cost=13 findings=washer: demand not met",
+        "evaluate 03-regression -> FAIL cost=19 findings=washer: demand not met",
+        "select -> SELECTED winner=01-baseline cost=37",
+        "submit 06-stale-candidate as washer-scope challenge on 01-baseline",
+        "submit 05-scope-change as bolt-scope challenge on 01-baseline",
+        "submit 04-challenge as bolt-scope challenge on 01-baseline",
+        "evaluate 06-stale-candidate -> PASS cost=29",
+        "evaluate 05-scope-change -> FAIL cost=14 findings=out-of-scope modification",
+        "evaluate 04-challenge -> PASS cost=22",
+        "select -> SELECTED winner=04-challenge cost=22",
+        "status: 06-stale-candidate eligible=False after superseding baseline",
+        "submit 05-washer-challenge as washer-scope challenge on 04-challenge",
+        "evaluate 05-washer-challenge -> PASS cost=14",
+        "select -> SELECTED winner=05-washer-challenge cost=14",
+        "status final winner=05-washer-challenge",
+        "verify selected artifact trusted grade -> PASS cost=14",
+        "rework: 05 artifact resubmitted under corrected washer scope and accepted"
+      ],
+      "superseded": [
+        "06-stale-candidate"
+      ]
+    }
+  },
+  "scope": "scripted comparison on synthetic inventory fixtures; no models, real humans, network or production Relay",
+  "simulated_quicklook": {
+    "accepted_history": [
+      {
+        "cost": 37,
+        "id": "01-baseline",
+        "trusted": "PASS"
+      }
+    ],
+    "artifacts_used": [
+      "01-baseline.json",
+      "03-regression.json"
+    ],
+    "command_count": 19,
+    "description": "plain Git branches/commits plus scripted reviewer; accepts a delivery only when full trusted criteria pass and cost strictly improves",
+    "elapsed_ms": 44.2,
+    "erroneous_acceptances": 1,
+    "evaluations": {
+      "01-baseline": {
+        "review_accepted": true,
+        "review_reason": "claimed item looks cheaper",
+        "reviewer": "simulated-quicklook",
+        "trusted_cost": 37,
+        "trusted_findings": [],
+        "trusted_status": "PASS"
+      },
+      "03-regression": {
+        "review_accepted": true,
+        "review_reason": "claimed item looks cheaper",
+        "reviewer": "simulated-quicklook",
+        "trusted_cost": 19,
+        "trusted_findings": [
+          "washer: demand not met"
+        ],
+        "trusted_status": "FAIL"
+      }
+    },
+    "final": {
+      "cost": 37,
+      "findings": [],
+      "id": "01-baseline",
+      "status": "PASS"
+    },
+    "manual_intervention_breakdown": {
+      "delivery_reviews": 2,
+      "task_contract_definition": 1
+    },
+    "manual_interventions": 3,
+    "rejected_deliveries": [],
+    "reviewer": "simulated-quicklook",
+    "rework_rounds": 1,
+    "simulated": true,
+    "step_count": 9,
+    "steps": [
+      "git:init repository with frozen contract",
+      "git:deliver 01-baseline on branch attempt/01-baseline",
+      "review(quicklook) 01-baseline -> ACCEPT (claimed item looks cheaper)",
+      "git:merge 01-baseline into main",
+      "git:deliver 03-regression on branch attempt/03-regression",
+      "review(quicklook) 03-regression -> ACCEPT (claimed item looks cheaper)",
+      "git:merge 03-regression into main",
+      "audit:trusted recheck fails (washer: demand not met); rollback main",
+      "verify final trusted grade -> PASS cost=37"
+    ]
+  }
+}
