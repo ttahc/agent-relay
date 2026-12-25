@@ -1,0 +1,11 @@
+{
+  "protocol": "relay-async-results/v1",
+  "task_id": "synthetic-inventory-001",
+  "demand": {"bolt": 5, "washer": 4},
+  "bins": {
+    "bolt_fast": {"item": "bolt", "stock": 5, "unit_cost": 5},
+    "bolt_economy": {"item": "bolt", "stock": 5, "unit_cost": 2},
+    "washer_fast": {"item": "washer", "stock": 4, "unit_cost": 3},
+    "washer_economy": {"item": "washer", "stock": 4, "unit_cost": 1}
+  }
+}
