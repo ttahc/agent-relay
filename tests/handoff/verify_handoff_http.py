@@ -129,7 +129,8 @@ def run():
             check("served ZIP CLI show binds exact required remaining work to sealed revision",
                   len(goals)==1 and goals[0]["required"] is True and goals[0]["criterion"]=="ready"
                   and goals[0]["description"]==reason and goals[0]["manifest_sha256"]==DIG(manifest)
-                  and goals[0]["revision"]==rev and not cli_view["delivery_reviews"])
+                  and goals[0]["source_revision"]==rev and goals[0]["source_claim_id"]==sealed["claim"]["claim_id"]
+                  and not cli_view["delivery_reviews"])
             check("downloaded third-party CLI cannot infer or retrieve inherited output",
                   third.no_inherited(tid,ref,path,third.directory/"denied"))
             print("CLI_RECOVERED_MANIFEST_SHA256",DIG(manifest),flush=True)
