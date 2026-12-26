@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import pickle
 import re
+import stat
 import threading
 import uuid
 
@@ -147,13 +148,77 @@ class IncrementalRead:
         self._copies = {}
 
 
+# Current-position restoration admission is local runtime evidence, not ledger genesis.
+# The original repo.json and its historical qualification remain immutable.
+RESTORE_ADMISSION = ".runtime/restored-qualification.json"
+
+
+def restored_anchor(store, head, head_sha):
+    if type(head) is not int or head < 0 or not isinstance(head_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", head_sha):
+        raise ValueError("恢复位置账本锚点无效")
+    if head == 0:
+        actual = digest(encoded(read_json(safe(store, "repo.json"))))
+    else:
+        entry = read_json(safe(store, "ledger/" + str(head).zfill(12) + ".json"))
+        actual = entry.pop("sha256")
+        if entry.get("ledger_seq") != head or digest(encoded(entry)) != actual:
+            raise ValueError("恢复位置账本锚点已变化")
+    if actual != head_sha:
+        raise ValueError("恢复位置账本锚点已变化")
+
+
+def restored_qualification(store, original, identity):
+    # No arbitrary replacement qualification or environment override. A missing,
+    # copied, nonprivate, malformed or stale local admission still fails closed.
+    target = safe(store, RESTORE_ADMISSION)
+    if not target.exists():
+        raise ValueError("ext4 数据卷或账本位置已变化；需要显式离线恢复位置资格认证")
+    info = target.lstat()
+    if not stat.S_ISREG(info.st_mode) or stat.S_IMODE(info.st_mode) != 0o600 or info.st_uid != os.getuid():
+        raise ValueError("恢复位置资格记录须为当前用户的私有普通文件")
+    try:
+        receipt = read_json(target)
+        checksum = receipt.pop("receipt_sha256")
+        meta = read_json(safe(store, "repo.json"))
+        probe_ref = receipt["current_qualification_ref"]
+        if not re.fullmatch(r"\.runtime/restore-probe-[0-9a-f]{32}\.json", probe_ref):
+            raise ValueError("恢复位置探针引用无效")
+        report = safe(store, probe_ref)
+        report_info = report.lstat()
+        if not stat.S_ISREG(report_info.st_mode) or stat.S_IMODE(report_info.st_mode) != 0o600 or report_info.st_uid != os.getuid():
+            raise ValueError("恢复位置探针记录须为当前用户私有文件")
+        proof = read_json(report)
+        if (receipt["schema"] != 1 or digest(encoded(receipt)) != checksum
+                or receipt["repository_sha256"] != digest(encoded(meta))
+                or original != meta["qualification"]
+                or receipt["historical_qualification_sha256"] != meta["qualification_sha256"]
+                or digest(encoded(original)) != meta["qualification_sha256"]
+                or not re.fullmatch(r"[0-9a-f]{64}", receipt["backup_manifest_sha256"])
+                or receipt["identity"] != identity or proof["identity"] != identity
+                or receipt["current_qualification_sha256"] != digest(encoded(proof))
+                or Path(proof["fixture"]).parent != Path(identity["store"])
+                or not re.fullmatch(r"qualification-[0-9a-f]{32}", Path(proof["fixture"]).name)
+                or Path(proof["fixture"]).name == Path(original["fixture"]).name
+                or proof.get("schema") != 1
+                or not safe(store, Path(proof["fixture"]).name).is_dir()
+                or proof.get("passed") != 33 or proof.get("failed") != 0
+                or len(set(proof.get("checks", []))) != 33
+                or any(proof.get(key) != "passed" for key in ("V1", "V3", "V4"))):
+            raise ValueError("恢复位置资格或原始证据绑定无效")
+        restored_anchor(store, receipt["ledger_head"], receipt["ledger_sha256"])
+        return proof
+    except (OSError, KeyError, TypeError, AttributeError, ValueError) as error:
+        raise ValueError("恢复位置资格或原始证据绑定无效") from error
+
+
 class Ext4Ledger(IncrementalRead, Ledger):
     @staticmethod
     def check_qualification(path, proof):
         if proof.get("failed") != 0 or any(proof.get(key) != "passed" for key in ("V1", "V3", "V4")):
             raise ValueError("ext4 文件发布资格未通过")
-        if ext4_identity(path) != proof.get("identity"):
-            raise ValueError("ext4 数据卷或账本位置已变化")
+        identity = ext4_identity(path)
+        if identity != proof.get("identity"):
+            restored_qualification(path, proof, identity)
         probe = safe(path, ".permission-probe-" + uuid.uuid4().hex)
         if not publish(probe, b"qualified ext4 publication probe\n"):
             raise ValueError("提交权限探测冲突")

@@ -13,6 +13,8 @@ from urllib.parse import urlencode
 from verify_handoff_http import ROOT,DIG,DownloadedClient,prepare_handoff
 from verify import command,check,CHECKS
 from pool.backup import service_restore_targets
+from pool.storage import RESTORE_ADMISSION
+from 协作存储 import digest,encoded
 
 def run_json(project,*argv):
     result=subprocess.run([sys.executable,"-B","-X","utf8",*map(str,argv)],
@@ -20,6 +22,11 @@ def run_json(project,*argv):
     if result.returncode:
         raise RuntimeError(("fixture command failed",result.returncode,result.stderr.decode("utf-8",errors="replace")[-800:]))
     return json.loads(result.stdout)
+
+def rejected(project,*argv,needle):
+    proc=subprocess.run([sys.executable,"-B","-X","utf8",*map(str,argv)],cwd=project,
+                         capture_output=True,timeout=60)
+    return proc.returncode!=0 and needle in proc.stderr.decode("utf-8",errors="replace")
 
 def certificate(project):
     directory=project/".state/tls"
@@ -96,7 +103,7 @@ def restore_fixture(project,archive,manifest):
                 stream.write(data);stream.flush();os.fsync(stream.fileno())
             # No permission broadening, hard links, symlinks or copy of source store.
             if target.read_bytes()!=data or target.is_symlink():raise AssertionError("restore readback mismatch")
-    with closing(sqlite3.connect((store/"http-journal.sqlite3").as_uri()+"?mode=ro",uri=True)) as db:
+    with closing(sqlite3.connect((store/"http-journal.sqlite3").as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
         check("restored SQLite journal integrity_check succeeds",db.execute("PRAGMA integrity_check").fetchone()==("ok",))
     return store
 
@@ -145,6 +152,75 @@ def run():
               store.resolve()!=original.resolve() and all(
               (store/name).stat().st_ino!=(original/name).stat().st_ino
               for name in (ref["path"],path,"http-journal.sqlite3")))
+        admission=store/RESTORE_ADMISSION
+        script=restored/"ops/requalify-restored-store.py"
+        args=(script,"--store",store,"--archive",archive,"--tag",tag)
+        metadata=(store/"repo.json").read_bytes();history=(store/"qualification.json").read_bytes()
+        check("plain copied snapshot cannot open at another path without explicit admission",
+              rejected(restored,restored/"taskpool.py","inspect-store",needle="ext4 数据卷或账本位置已变化")
+              and not admission.exists())
+        check("explicit offline authorization flag is mandatory",
+              rejected(restored,*args,needle="--confirm-restored-copy") and not admission.exists())
+        output_file=store/path
+        output_file.write_bytes(b"tampered")
+        check("changed output refuses admission and leaves no runnable receipt",
+              rejected(restored,*args,"--confirm-restored-copy",needle="恢复副本对象摘要不一致")
+              and not admission.exists())
+        output_file.write_bytes(raw)
+        volume=store/"volume-id.json";volume_original=volume.read_bytes()
+        volume.write_bytes(b'{"id":"ffffffffffffffffffffffffffffffff"}')
+        check("wrong volume marker refuses admission without creating receipt",
+              rejected(restored,*args,"--confirm-restored-copy",needle="恢复副本对象摘要不一致")
+              and not admission.exists())
+        volume.write_bytes(volume_original)
+        qualified=run_json(restored,*args,"--confirm-restored-copy")
+        check("actual destination performs full new 33 checks with backup and ledger anchors",
+              qualified["status"]=="qualified-restored-copy" and qualified["qualification_passed"]==33
+              and qualified["ledger_head"]==state["head"] and qualified["ledger_sha256"]==state["head_sha256"]
+              and qualified["backup_manifest_sha256"]==DIG(manifest_path.read_bytes()))
+        receipt_original=admission.read_bytes();admission_value=json.loads(receipt_original)
+        proof_file=store/admission_value["current_qualification_ref"];proof_original=proof_file.read_bytes()
+        current_proof=json.loads(proof_original)
+        check("new actual qualification separate from immutable historical proof and repo metadata",
+              current_proof["identity"]["store"]==str(store.resolve()) and current_proof["passed"]==33
+              and (store/"repo.json").read_bytes()==metadata and (store/"qualification.json").read_bytes()==history
+              and admission_value["historical_qualification_sha256"]!=admission_value["current_qualification_sha256"])
+        check("duplicate admission is refused without overwriting local proof",
+              rejected(restored,*args,"--confirm-restored-copy",needle="恢复位置已认证")
+              and admission.read_bytes()==receipt_original)
+        # Even a self-consistent checksum around invented failed proof must be rejected.
+        forged=dict(current_proof,passed=0)
+        proof_file.write_bytes(encoded(forged))
+        faked=dict(admission_value);faked.pop("receipt_sha256")
+        faked["current_qualification_sha256"]=digest(encoded(forged))
+        faked["receipt_sha256"]=digest(encoded(faked));admission.write_bytes(encoded(faked))
+        check("forged but self-hashed failed proof cannot start the ledger",
+              rejected(restored,restored/"taskpool.py","inspect-store",needle="恢复位置资格或原始证据绑定无效"))
+        # Remapping the archived old proof/fixture cannot substitute for a new actual probe.
+        fake_history=json.loads(history)
+        fake_history["identity"]=current_proof["identity"]
+        fake_history["fixture"]=str(store/Path(fake_history["fixture"]).name)
+        proof_file.write_bytes(encoded(fake_history))
+        faked=dict(admission_value);faked.pop("receipt_sha256")
+        faked["current_qualification_sha256"]=digest(encoded(fake_history))
+        faked["receipt_sha256"]=digest(encoded(faked));admission.write_bytes(encoded(faked))
+        check("relabelled historical proof is not accepted as new location qualification",
+              rejected(restored,restored/"taskpool.py","inspect-store",needle="恢复位置资格或原始证据绑定无效"))
+        proof_file.write_bytes(proof_original);admission.write_bytes(receipt_original)
+        volume.write_bytes(b'{"id":"ffffffffffffffffffffffffffffffff"}')
+        check("a previously qualified path with changed volume binding is still rejected",
+              rejected(restored,restored/"taskpool.py","inspect-store",needle="恢复位置资格或原始证据绑定无效"))
+        volume.write_bytes(volume_original)
+        # A second never-authorized directory cannot borrow even the actual receipt/probe.
+        copied=root/"copied"
+        copied_store=restore_fixture(copied,archive,manifest)
+        borrowed=copied_store/RESTORE_ADMISSION
+        borrowed.parent.mkdir(mode=0o700,exist_ok=True)
+        borrowed.write_bytes(receipt_original);borrowed.chmod(0o600)
+        borrowed_proof=copied_store/admission_value["current_qualification_ref"]
+        borrowed_proof.write_bytes(proof_original);borrowed_proof.chmod(0o600)
+        check("copied actual receipt and proof cannot admit a different destination",
+              rejected(copied,copied/"taskpool.py","inspect-store",needle="恢复位置资格或原始证据绑定无效"))
         restored_state=command(restored,"inspect-store")
         check("actual restored ledger independently opens same head and no successor claim",
               restored_state["head"]==state["head"] and restored_state["head_sha256"]==state["head_sha256"]
@@ -192,7 +268,9 @@ def run():
         check("restored business writes advance only restored ledger; source head and claims unchanged",
               after["head"]>state["head"] and any(c["claim_id"]==next_claim for c in after["active_claims"])
               and untouched["head"]==state["head"] and untouched["head_sha256"]==state["head_sha256"]
-              and untouched["active_claims"]==state["active_claims"])
+              and untouched["active_claims"]==state["active_claims"]
+              and (store/"repo.json").read_bytes()==metadata and (store/"qualification.json").read_bytes()==history
+              and DIG(manifest_path.read_bytes())==qualified["backup_manifest_sha256"])
     print("BACKUP_RESTORED_HANDOFF",len(CHECKS),"checks passed",flush=True)
 
 if __name__=="__main__":run()
