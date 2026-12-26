@@ -77,3 +77,7 @@ python -B -m unittest -v test_arena test_compare
 ## 当前研究职责边界（v0.3，2026-12-26）
 
 **Relay 不是评分器或裁判。** 以上 v0.1/v0.2 历史评优实验仅用于研究，不能作为生产功能设计。当前候选接口为 [外部评价证据与授权决定的交换原型](exchange-report.md)（`exchange.py`），只绑定任务、交付字节、外部报告和明确授权的决定，不设置评分、排名或自动选择。两名内部独立子智能体核验与外部决定回放见 `demo_exchange.py` / `exchange-demo-results.json`，新增 12 项回归通过。未接入生产或认证，真实多平台协作未验证。
+
+## v0.4 离线成果接续 / Cold handoff
+
+[冷交付报告](handoff-report.md)：普通 Git bundle/ZIP 与 Relay 原字节取回使用字节完全一致的包；两次 11/11，区分产物、源版本、外部证据、历史截点及可接续性。仅研究分支，不作为业务评优、实时状态或生产执行授权。
