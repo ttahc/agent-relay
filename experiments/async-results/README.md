@@ -69,3 +69,7 @@ python -B -m unittest -v test_arena test_compare
 ```
 
 参考：[Agentless](https://github.com/OpenAutoCoder/Agentless)、[SWE-bench](https://github.com/SWE-bench/SWE-bench/blob/main/docs/guides/evaluation.md)、[OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve)、[Qwen Code Agent Arena](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/arena.md)、[Handover](https://github.com/abhid1234/handover)。独立评优、修复、可移植交接都有相邻成果，本实验不宣称首创。
+
+### 公平自动化对照（v0.2）
+
+[公平对照报告](fair-report.md) 与 [实测结果](fair-results.json) 把 Git 自动选取和 Relay 放在同一冻结合同、产物、评分及晋升规则下：一次结算、滚动接受、局部挑战均达到相同结果，并复现同分及旧版本保护。不能由此宣称 Relay 有额度或时间收益。运行 `python -B fair_compare.py`，回归 `python -B -m unittest -v test_arena test_compare test_fair_compare`；本机 32/32。
