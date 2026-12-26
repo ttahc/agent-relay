@@ -1,0 +1,37 @@
+test_artifact_not_reopened_from_untrusted_source_path (test_arena.AsyncResultsTests.test_artifact_not_reopened_from_untrusted_source_path) ... ok
+test_challenge_no_improvement_fails (test_arena.AsyncResultsTests.test_challenge_no_improvement_fails) ... ok
+test_challenge_preserves_other_accepted_item (test_arena.AsyncResultsTests.test_challenge_preserves_other_accepted_item) ... ok
+test_cheaper_out_of_scope_rejected (test_arena.AsyncResultsTests.test_cheaper_out_of_scope_rejected) ... ok
+test_concurrent_duplicate_submits_single_effect (test_arena.AsyncResultsTests.test_concurrent_duplicate_submits_single_effect) ... ok
+test_contract_tampering_rejected (test_arena.AsyncResultsTests.test_contract_tampering_rejected) ... ok
+test_idempotent_and_conflicting_submission (test_arena.AsyncResultsTests.test_idempotent_and_conflicting_submission) ... ok
+test_integrity_mismatch_rejected (test_arena.AsyncResultsTests.test_integrity_mismatch_rejected) ... ok
+test_malformed_or_duplicate_keys_rejected_by_evaluator (test_arena.AsyncResultsTests.test_malformed_or_duplicate_keys_rejected_by_evaluator) ... ok
+test_no_overwrite_existing_db (test_arena.AsyncResultsTests.test_no_overwrite_existing_db) ... ok
+test_overdraw_wrong_item_and_boolean_fail (test_arena.AsyncResultsTests.test_overdraw_wrong_item_and_boolean_fail) ... ok
+test_repeated_evaluation_and_selection (test_arena.AsyncResultsTests.test_repeated_evaluation_and_selection) ... ok
+test_stale_before_evaluation (test_arena.AsyncResultsTests.test_stale_before_evaluation) ... ok
+test_stale_challenge_cannot_promote (test_arena.AsyncResultsTests.test_stale_challenge_cannot_promote) ... ok
+test_stored_score_tampering_cannot_promote (test_arena.AsyncResultsTests.test_stored_score_tampering_cannot_promote) ... ok
+test_submission_is_not_evaluation (test_arena.AsyncResultsTests.test_submission_is_not_evaluation) ... ok
+test_three_async_candidates (test_arena.AsyncResultsTests.test_three_async_candidates) ... ok
+test_wrong_revision_rejected (test_arena.AsyncResultsTests.test_wrong_revision_rejected) ... ok
+test_all_methods_reach_same_verified_quality (test_compare.ComparisonTests.test_all_methods_reach_same_verified_quality) ... ok
+test_all_methods_share_contract_and_artifacts (test_compare.ComparisonTests.test_all_methods_share_contract_and_artifacts) ... ok
+test_cli_output_reproduces_metrics_ignoring_wall_time (test_compare.ComparisonTests.test_cli_output_reproduces_metrics_ignoring_wall_time) ... ok
+test_counts_and_timing_are_present (test_compare.ComparisonTests.test_counts_and_timing_are_present) ... ok
+test_independent_contest_selects_cheapest_complete_artifact (test_compare.ComparisonTests.test_independent_contest_selects_cheapest_complete_artifact) ... ok
+test_manual_git_needs_per_delivery_reviews (test_compare.ComparisonTests.test_manual_git_needs_per_delivery_reviews) ... ok
+test_scoped_challenge_rejects_scope_violation_and_stale_baseline (test_compare.ComparisonTests.test_scoped_challenge_rejects_scope_violation_and_stale_baseline) ... ok
+test_simulated_quicklook_shows_error_but_is_labelled_simulated (test_compare.ComparisonTests.test_simulated_quicklook_shows_error_but_is_labelled_simulated) ... ok
+test_idempotent_and_conflicting_receipts (test_fair_compare.FairComparisonTests.test_idempotent_and_conflicting_receipts) ... ok
+test_one_shot_and_incumbent_ties_can_differ (test_fair_compare.FairComparisonTests.test_one_shot_and_incumbent_ties_can_differ) ... ok
+test_pinned_same_contract_selections (test_fair_compare.FairComparisonTests.test_pinned_same_contract_selections) ... ok
+test_same_quality_different_policy (test_fair_compare.FairComparisonTests.test_same_quality_different_policy) ... ok
+test_stale_acceptance_and_rescope (test_fair_compare.FairComparisonTests.test_stale_acceptance_and_rescope) ... ok
+test_stale_update_storage_specific (test_fair_compare.FairComparisonTests.test_stale_update_storage_specific) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 22.101s
+
+OK
