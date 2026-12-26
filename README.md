@@ -97,3 +97,7 @@ verify*.py       回归检查
 简单说明（以许可证原文为准）：你可以自由使用、修改和分发本项目。分发修改版本，或者**通过网络向他人提供修改后的服务**时，必须以 AGPL-3.0 公开相应的完整源代码。
 
 Copyright (C) 2026 ttahc
+
+## v0.4 离线成果接续 / Cold handoff
+
+[实验报告](experiments/async-results/handoff-report.md)：普通 Git bundle/ZIP 与 Relay 原字节取回使用字节完全一致的包；两次 11/11，区分产物、源版本、外部证据、历史截点及可接续性。仅研究分支，不作为业务评优、实时状态或生产执行授权。
