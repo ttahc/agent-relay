@@ -11,7 +11,7 @@ python -B tests/handoff/verify_handoff_chain.py
 python -B tests/handoff/verify_handoff_http.py
 ```
 
-Set `TASKPOOL_VERIFY_TMP` to an isolated qualified local directory if needed. For actual HTTP the production service also requires its ordinary AF_UNIX lifecycle control. Do not bypass either guard. The tests use a new disposable file-backed ledger, synthetic identities and bytes; no production data, network service, secrets or model calls. Direct Service tests are not HTTP; the third fixture exercises normal actual server process and loopback HTTP. The 24-hour soak, remote TLS/LAN and formal rootless deployment are separate gates.
+Set `TASKPOOL_VERIFY_TMP` to an isolated qualified local directory if needed. For actual HTTP the production service also requires its ordinary AF_UNIX lifecycle control. Do not bypass either guard. The tests use a new disposable file-backed ledger, synthetic identities and bytes; no production data, network service, secrets or model calls. Direct Service tests are not HTTP; the third fixture exercises normal actual server process and loopback HTTP, including byte-for-byte comparison of `/ai-client.zip` with the clean build and real CLI subprocesses in newly created directories. The synthetic accounts already have credentials; activation/enrollment is covered by the existing suites. Positive `claim`, `download TASK --output DIR` and `show TASK` use the downloaded client, with no old manifest path or checksum supplied; third-party, revoked, and old-scope cases check fresh workspaces, not deletion of data legitimately downloaded earlier. The 24-hour soak, remote TLS/LAN and formal rootless deployment are separate gates.
 
 The source fixes and earlier external evidence are recorded in the independent research branches:
 
