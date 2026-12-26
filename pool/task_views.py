@@ -10,7 +10,7 @@ import time
 
 from . import round_service, upgrade
 from .packages import ClientError
-from .task_state import active_claim, execution_status, security_schema, stage
+from .task_state import active_claim, execution_status, handoff_reference, security_schema, stage
 from 协作取证 import manifest
 from 协作存储 import Rejected
 from 协作本轮 import policy, target_match
@@ -60,6 +60,38 @@ def delivery_reviews(service, state, task, claims, entries=None):
     return result
 
 
+def handoff_deliveries(service, state, task, actor, claims):
+    """Only the current authorized successor may receive explicitly handed-off manifest refs."""
+    current = active_claim(state, task)
+    if (not current or current["origin"] != actor or current["W"]["scope"] != task["scope_version"]
+            or task.get("cancel_requested")):
+        return []
+    refs = {}
+    before = task["claims"][:task["claims"].index(current["claim_id"])]
+    prior_claims = [c for c in claims if c["claim_id"] in before and
+                    c.get("L") == "ended" and c.get("E") == {"state": "stopped", "reason": "replace"}]
+    if not prior_claims or "executor" not in service.task_roles(state, task, actor):
+        return []
+    for prior in prior_claims:
+        handoff = handoff_reference(prior)
+        if not handoff:
+            continue
+        try:
+            data = json.loads(service.checked_file(handoff))
+            if (data["task_id"] != task["task_id"] or data["claim_id"] != prior["claim_id"]
+                    or data["origin_id"] != prior["origin"] or data["epoch"] + 1 != prior["epoch"]
+                    or data["scope_version"] != task["scope_version"] or not isinstance(data["deliveries"], list)):
+                continue
+            for delivery in prior["deliveries"].values():
+                ref = delivery["manifest"]
+                if (delivery["scope_version"] == task["scope_version"] and ref in data["deliveries"]
+                        and ref["sha256"] == delivery["manifest_sha256"]):
+                    refs[ref["path"]] = deepcopy(ref)
+        except (OSError, ValueError, KeyError, TypeError):
+            continue  # No readable, exact handoff means no derived authorization.
+    return list(refs.values())
+
+
 def task_view(service, state, task, actor):
     if not service.visible(state, task, actor):
         raise ClientError("任务不存在或无权查看", 404)
@@ -79,6 +111,7 @@ def task_view(service, state, task, actor):
                                   if row.get('executor_id') == actor],
             "delivery_reviews": service._delivery_reviews(state, task, [c for c in permitted if
                 actor in {c["origin"], task["receiver"]} or service.is_admin(actor) or rules.system_admin(state, actor)]),
+            "handoff_deliveries": handoff_deliveries(service, state, task, actor, claims),
             "handoffs": service.handoffs(state, task) if any(c["origin"] == actor and c["L"] == "active"
                                                       for c in claims) or actor == task["receiver"] or admin else [],
             "qualification": service.qualification(state, task, actor)}

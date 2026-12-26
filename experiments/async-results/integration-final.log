@@ -1,0 +1,29 @@
+{"qualification_passed": 33, "backend": "ext4", "python": "3.13.5"}
+{"case": "worker credentials matched", "passed": true}
+{"case": "security-5 migration", "passed": true, "security_schema": 5}
+{"case": "receiver retrieves exact manifest and artifact", "passed": true, "manifest_sha": "4ce1b1ced703b6b6c85c060b2a28c21b1a8200ec6f42c102477ee11f80cd9305", "artifact_sha": "a1fea093bbaba0d23051a52a30206d33b6439469b39ae5e2d1a66f412bdb49e9"}
+{"case": "producer retrieves exact bytes", "passed": true}
+{"case": "unassigned other worker denied", "passed": true, "status": 404}
+{"case": "holder cannot independently review", "passed": true, "status": 403}
+{"case": "wrong manifest digest rejected", "passed": true, "status": 409}
+{"case": "wrong actual artifact digest rejected", "passed": true, "status": 400}
+{"case": "missing artifact cannot read", "passed": true, "exception": "FileNotFoundError"}
+{"case": "missing artifact cannot review", "passed": true, "exception": "FileNotFoundError"}
+{"case": "corrupted artifact cannot read", "passed": true, "exception": "Rejected"}
+{"case": "corrupted artifact review rejected", "passed": true, "status": 409}
+{"case": "restored bytes recover", "passed": true}
+{"case": "return record exact revision/manifest/external reason", "passed": true}
+{"case": "new holder reads persisted exact handoff with old manifest reference", "passed": true, "handoff_sha": "1ba96aaad8b2964f67424d752d119c9cd7475ffaf4a4a4a0fe4b5e85629d5b1b"}
+{"case": "successor retrieves exact prior manifest and bytes", "passed": true, "manifest_status": 200, "artifact_status": 200, "review_rows": 0, "artifact_sha": "a1fea093bbaba0d23051a52a30206d33b6439469b39ae5e2d1a66f412bdb49e9"}
+{"case": "only manifest reference transferred, no inherited review record", "passed": true}
+{"case": "same project third party cannot retrieve predecessor", "passed": true, "status": 404}
+{"case": "late old revision review rejected", "passed": true, "status": 409}
+{"case": "actual client downloader restores prior artifact bytes", "passed": true, "files": 6}
+{"case": "executor role removal immediately revokes inherited access", "passed": true, "status": 404}
+{"case": "explicit restored executor role restores same active handoff", "passed": true}
+{"case": "missing handoff source removes derived access", "passed": true, "status": 404}
+{"case": "tampered handoff source removes derived access", "passed": true, "status": 404}
+{"case": "restored hash-bound handoff recovers specific access", "passed": true}
+{"case": "scope advances and invalidates old-scope inherited artifact read", "passed": true, "status": 404}
+{"case": "old holder denied writes to successor claim", "passed": true, "status": 403}
+{"checks": 27, "observations": [{"case": "worker credentials matched", "passed": true}, {"case": "security-5 migration", "passed": true, "security_schema": 5}, {"case": "receiver retrieves exact manifest and artifact", "passed": true, "manifest_sha": "4ce1b1ced703b6b6c85c060b2a28c21b1a8200ec6f42c102477ee11f80cd9305", "artifact_sha": "a1fea093bbaba0d23051a52a30206d33b6439469b39ae5e2d1a66f412bdb49e9"}, {"case": "producer retrieves exact bytes", "passed": true}, {"case": "unassigned other worker denied", "passed": true, "status": 404}, {"case": "holder cannot independently review", "passed": true, "status": 403}, {"case": "wrong manifest digest rejected", "passed": true, "status": 409}, {"case": "wrong actual artifact digest rejected", "passed": true, "status": 400}, {"case": "missing artifact cannot read", "passed": true, "exception": "FileNotFoundError"}, {"case": "missing artifact cannot review", "passed": true, "exception": "FileNotFoundError"}, {"case": "corrupted artifact cannot read", "passed": true, "exception": "Rejected"}, {"case": "corrupted artifact review rejected", "passed": true, "status": 409}, {"case": "restored bytes recover", "passed": true}, {"case": "return record exact revision/manifest/external reason", "passed": true}, {"case": "new holder reads persisted exact handoff with old manifest reference", "passed": true, "handoff_sha": "1ba96aaad8b2964f67424d752d119c9cd7475ffaf4a4a4a0fe4b5e85629d5b1b"}, {"case": "successor retrieves exact prior manifest and bytes", "passed": true, "manifest_status": 200, "artifact_status": 200, "review_rows": 0, "artifact_sha": "a1fea093bbaba0d23051a52a30206d33b6439469b39ae5e2d1a66f412bdb49e9"}, {"case": "only manifest reference transferred, no inherited review record", "passed": true}, {"case": "same project third party cannot retrieve predecessor", "passed": true, "status": 404}, {"case": "late old revision review rejected", "passed": true, "status": 409}, {"case": "actual client downloader restores prior artifact bytes", "passed": true, "files": 6}, {"case": "executor role removal immediately revokes inherited access", "passed": true, "status": 404}, {"case": "explicit restored executor role restores same active handoff", "passed": true}, {"case": "missing handoff source removes derived access", "passed": true, "status": 404}, {"case": "tampered handoff source removes derived access", "passed": true, "status": 404}, {"case": "restored hash-bound handoff recovers specific access", "passed": true}, {"case": "scope advances and invalidates old-scope inherited artifact read", "passed": true, "status": 404}, {"case": "old holder denied writes to successor claim", "passed": true, "status": 403}]}

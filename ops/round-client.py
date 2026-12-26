@@ -1240,17 +1240,18 @@ def download_task(state, api, args):
         return {"task_id": args.task, "verified_files": 1,
                 "files": [{**ref, "saved_to": save_artifact(args.output, ref, raw)}]}
     refs = [{"path": path, "sha256": sha} for path, sha in view["task"]["inputs"].items()] + view.get("handoffs", [])
+    manifests = list(view.get("handoff_deliveries", []))
     for claim in view["claims"]:
         refs += [{"path": path, "sha256": sha} for path, sha in claim.get("inputs", {}).items()]
-        for revision in claim.get("deliveries", {}).values():
-            ref = revision["manifest"]
-            refs.append(ref)
-            raw = verified_bytes(api, token, ref, limits["json_bytes"])
-            manifest = json.loads(raw)
-            parent = ref["path"].rsplit("/", 1)[0]
-            for item in manifest["outputs"]:
-                relative_artifact(item["path"])
-                refs.append({"path": parent + "/" + item["path"], "sha256": item["sha256"]})
+        manifests.extend(revision["manifest"] for revision in claim.get("deliveries", {}).values())
+    for ref in manifests:
+        refs.append(ref)
+        raw = verified_bytes(api, token, ref, limits["json_bytes"])
+        manifest = json.loads(raw)
+        parent = ref["path"].rsplit("/", 1)[0]
+        for item in manifest["outputs"]:
+            relative_artifact(item["path"])
+            refs.append({"path": parent + "/" + item["path"], "sha256": item["sha256"]})
     by_path = {}
     for ref in refs:
         prior = by_path.setdefault(ref["path"], ref)

@@ -1,0 +1,55 @@
+=== verify_client_workflow.log ===
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.766s
+
+OK
+=== verify_delegation_scope_regression.log ===
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.025s
+
+OK
+=== verify_direct_completion.log ===
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.198s
+
+OK
+=== verify_environment_domains.log ===
+...................................................
+----------------------------------------------------------------------
+Ran 51 tests in 1.091s
+
+OK
+=== verify_privacy.log ===
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.052s
+
+OK
+=== verify_r2_execution.log ===
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 0.636s
+
+OK
+=== verify_v030_input_packages.log ===
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+OK
+=== verify_v030_r2_client.log ===
+test_zip_paths_duplicates_symlinks_sizes_and_extra_members_reject (__main__.R2ClientTests.test_zip_paths_duplicates_symlinks_sizes_and_extra_members_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.669s
+
+OK
+=== verify_v030_review_read.log ===
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.018s
+
+OK
