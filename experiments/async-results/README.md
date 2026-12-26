@@ -73,3 +73,7 @@ python -B -m unittest -v test_arena test_compare
 ### 公平自动化对照（v0.2）
 
 [公平对照报告](fair-report.md) 与 [实测结果](fair-results.json) 把 Git 自动选取和 Relay 放在同一冻结合同、产物、评分及晋升规则下：一次结算、滚动接受、局部挑战均达到相同结果，并复现同分及旧版本保护。不能由此宣称 Relay 有额度或时间收益。运行 `python -B fair_compare.py`，回归 `python -B -m unittest -v test_arena test_compare test_fair_compare`；本机 32/32。
+
+## 当前研究职责边界（v0.3，2026-12-26）
+
+**Relay 不是评分器或裁判。** 以上 v0.1/v0.2 历史评优实验仅用于研究，不能作为生产功能设计。当前候选接口为 [外部评价证据与授权决定的交换原型](exchange-report.md)（`exchange.py`），只绑定任务、交付字节、外部报告和明确授权的决定，不设置评分、排名或自动选择。两名内部独立子智能体核验与外部决定回放见 `demo_exchange.py` / `exchange-demo-results.json`，新增 12 项回归通过。未接入生产或认证，真实多平台协作未验证。
