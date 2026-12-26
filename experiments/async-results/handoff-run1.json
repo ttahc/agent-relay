@@ -1,0 +1,453 @@
+{
+  "checks": {
+    "bad-cutoff": true,
+    "cited-missing": true,
+    "corrupt-artifact": true,
+    "local-path-only": true,
+    "ordinary": true,
+    "relay": true,
+    "thin": true,
+    "thin-with-base": true,
+    "unrelated-missing": true,
+    "wrong-artifact": true,
+    "wrong-evaluator": true
+  },
+  "observations": {
+    "bad-cutoff": {
+      "archive_complete": false,
+      "artifact": "UNAVAILABLE",
+      "continuation": "BLOCKED",
+      "diagnostics": [
+        "cutoff manifest digest mismatch"
+      ],
+      "elapsed_ms": 2.021,
+      "external_acceptance": "UNVERIFIED",
+      "git_commands": [],
+      "git_processes": 0,
+      "source": "UNAVAILABLE"
+    },
+    "cited-missing": {
+      "archive_complete": false,
+      "artifact": "ACQUIRED",
+      "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+      "continuation": "BLOCKED",
+      "diagnostics": [
+        "missing:reports/eval-a-01-baseline.json",
+        "selected-evidence:'reports/eval-a-01-baseline.json'"
+      ],
+      "elapsed_ms": 74.194,
+      "external_acceptance": "UNVERIFIED",
+      "git_commands": [
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        }
+      ],
+      "git_processes": 7,
+      "revision": "9ed27a40148759cb5968b2785d92994cd877e59f",
+      "source": "VERIFIED"
+    },
+    "corrupt-artifact": {
+      "archive_complete": false,
+      "artifact": "UNAVAILABLE",
+      "continuation": "BLOCKED",
+      "diagnostics": [
+        "bad-hash:artifact.json"
+      ],
+      "elapsed_ms": 79.038,
+      "external_acceptance": "UNVERIFIED",
+      "git_commands": [
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        }
+      ],
+      "git_processes": 7,
+      "revision": "9ed27a40148759cb5968b2785d92994cd877e59f",
+      "source": "VERIFIED"
+    },
+    "local-path-only": {
+      "archive_complete": false,
+      "artifact": "UNAVAILABLE",
+      "continuation": "BLOCKED",
+      "diagnostics": [
+        "missing:artifact.json",
+        "missing:contract.json",
+        "missing:decision.json",
+        "missing:reports/eval-a-01-baseline.json",
+        "missing:reports/eval-a-03-regression.json",
+        "missing:reports/eval-b-01-baseline.json",
+        "missing:source.bundle",
+        "producer-local path hint is not retrievable payload; never dereferenced"
+      ],
+      "elapsed_ms": 1.056,
+      "external_acceptance": "UNVERIFIED",
+      "git_commands": [],
+      "git_processes": 0,
+      "source": "UNAVAILABLE"
+    },
+    "ordinary": {
+      "archive_complete": true,
+      "artifact": "ACQUIRED",
+      "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+      "continuation": "READY_AT_SNAPSHOT",
+      "cutoff_event": 7,
+      "decision_id": "fixture-d1",
+      "diagnostics": [],
+      "elapsed_ms": 73.671,
+      "external_acceptance": "VERIFIED_AT_SNAPSHOT",
+      "git_commands": [
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        }
+      ],
+      "git_processes": 7,
+      "remaining_goal": "Prepare a follow-up alternative without changing the accepted artifact; obtain a new external review.",
+      "revision": "9ed27a40148759cb5968b2785d92994cd877e59f",
+      "source": "VERIFIED"
+    },
+    "relay": {
+      "archive_complete": true,
+      "artifact": "ACQUIRED",
+      "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+      "continuation": "READY_AT_SNAPSHOT",
+      "cutoff_event": 7,
+      "decision_id": "fixture-d1",
+      "diagnostics": [],
+      "elapsed_ms": 92.557,
+      "external_acceptance": "VERIFIED_AT_SNAPSHOT",
+      "git_commands": [
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        }
+      ],
+      "git_processes": 7,
+      "remaining_goal": "Prepare a follow-up alternative without changing the accepted artifact; obtain a new external review.",
+      "revision": "9ed27a40148759cb5968b2785d92994cd877e59f",
+      "source": "VERIFIED"
+    },
+    "thin": {
+      "archive_complete": true,
+      "artifact": "ACQUIRED",
+      "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+      "continuation": "BLOCKED",
+      "cutoff_event": 7,
+      "decision_id": "fixture-d1",
+      "diagnostics": [
+        "error: 65debdb97e7ead0899985d49fd2c67daf77e15f5"
+      ],
+      "elapsed_ms": 11.613,
+      "external_acceptance": "VERIFIED_AT_SNAPSHOT",
+      "git_commands": [
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 1
+        }
+      ],
+      "git_processes": 2,
+      "source": "PREREQUISITE_MISSING_OR_INVALID"
+    },
+    "thin-with-base": {
+      "archive_complete": true,
+      "artifact": "ACQUIRED",
+      "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+      "continuation": "READY_AT_SNAPSHOT",
+      "cutoff_event": 7,
+      "decision_id": "fixture-d1",
+      "diagnostics": [],
+      "elapsed_ms": 85.503,
+      "external_acceptance": "VERIFIED_AT_SNAPSHOT",
+      "git_commands": [
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        }
+      ],
+      "git_processes": 8,
+      "remaining_goal": "Prepare a follow-up alternative without changing the accepted artifact; obtain a new external review.",
+      "revision": "9ed27a40148759cb5968b2785d92994cd877e59f",
+      "source": "VERIFIED"
+    },
+    "unrelated-missing": {
+      "archive_complete": false,
+      "artifact": "ACQUIRED",
+      "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+      "continuation": "READY_AT_SNAPSHOT",
+      "cutoff_event": 7,
+      "decision_id": "fixture-d1",
+      "diagnostics": [
+        "missing:reports/eval-a-03-regression.json"
+      ],
+      "elapsed_ms": 57.361,
+      "external_acceptance": "VERIFIED_AT_SNAPSHOT",
+      "git_commands": [
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        }
+      ],
+      "git_processes": 7,
+      "remaining_goal": "Prepare a follow-up alternative without changing the accepted artifact; obtain a new external review.",
+      "revision": "9ed27a40148759cb5968b2785d92994cd877e59f",
+      "source": "VERIFIED"
+    },
+    "wrong-artifact": {
+      "archive_complete": true,
+      "artifact": "ACQUIRED",
+      "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+      "continuation": "BLOCKED",
+      "diagnostics": [
+        "selected-evidence:referenced report binding mismatch"
+      ],
+      "elapsed_ms": 54.205,
+      "external_acceptance": "UNVERIFIED",
+      "git_commands": [
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        }
+      ],
+      "git_processes": 7,
+      "revision": "9ed27a40148759cb5968b2785d92994cd877e59f",
+      "source": "VERIFIED"
+    },
+    "wrong-evaluator": {
+      "archive_complete": true,
+      "artifact": "ACQUIRED",
+      "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+      "continuation": "BLOCKED",
+      "diagnostics": [
+        "selected-evidence:referenced report binding mismatch"
+      ],
+      "elapsed_ms": 66.826,
+      "external_acceptance": "UNVERIFIED",
+      "git_commands": [
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        },
+        {
+          "command": "git -c core.hooksPath=/dev/null",
+          "exit": 0
+        }
+      ],
+      "git_processes": 7,
+      "revision": "9ed27a40148759cb5968b2785d92994cd877e59f",
+      "source": "VERIFIED"
+    }
+  },
+  "passed": 11,
+  "producer": {
+    "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+    "base": "65debdb97e7ead0899985d49fd2c67daf77e15f5",
+    "cutoff_event": 7,
+    "manifest_sha": "d6ac5619908d2356de85117d77c556f376b69652ed9f53958533031e3237889d",
+    "ordinary_and_relay_identical_zip": true,
+    "producer_git_processes": 13,
+    "producer_processes": 28,
+    "relay_export_cli_processes": 6,
+    "revision": "9ed27a40148759cb5968b2785d92994cd877e59f",
+    "source_location": "synthetic producer directory (removed before receiver starts)",
+    "task_sha": "438b35b181b27aa1c643e35015150da385d6b4144a85ac2037c80b953bc29199"
+  },
+  "producer_deleted_before_receive": true,
+  "total": 11
+}
