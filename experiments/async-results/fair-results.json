@@ -1,0 +1,929 @@
+{
+  "cases": {
+    "rolling": {
+      "git": {
+        "controls": {
+          "storage_specific_old_CAS_rejected": true
+        },
+        "elapsed_ms": 471.1,
+        "grades": {
+          "01-baseline": {
+            "cost": 37,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "02-missing": {
+            "cost": 13,
+            "findings": [
+              "washer: demand not met"
+            ],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 3
+              }
+            },
+            "status": "FAIL"
+          },
+          "03-regression": {
+            "cost": 19,
+            "findings": [
+              "washer: demand not met"
+            ],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 3
+              }
+            },
+            "status": "FAIL"
+          },
+          "04-challenge": {
+            "cost": 22,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "05-scope-change": {
+            "cost": 14,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "tie-variant": {
+            "cost": 14,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          }
+        },
+        "promotions": 3,
+        "receipts": [
+          [
+            "01-baseline",
+            "SUBMITTED"
+          ],
+          [
+            "02-missing",
+            "SUBMITTED"
+          ],
+          [
+            "03-regression",
+            "SUBMITTED"
+          ],
+          [
+            "04-challenge",
+            "SUBMITTED"
+          ],
+          [
+            "tie-variant",
+            "SUBMITTED"
+          ],
+          [
+            "05-scope-change",
+            "SUBMITTED"
+          ]
+        ],
+        "selections": [
+          {
+            "cost": 37,
+            "status": "SELECTED",
+            "winner": "01-baseline"
+          },
+          {
+            "cost": 37,
+            "status": "UNCHANGED",
+            "winner": "01-baseline"
+          },
+          {
+            "cost": 22,
+            "status": "SELECTED",
+            "winner": "04-challenge"
+          },
+          {
+            "cost": 14,
+            "status": "SELECTED",
+            "winner": "tie-variant"
+          },
+          {
+            "cost": 14,
+            "status": "UNCHANGED",
+            "winner": "tie-variant"
+          },
+          {
+            "cost": 14,
+            "status": "UNCHANGED",
+            "winner": "tie-variant"
+          }
+        ],
+        "subprocesses": 134
+      },
+      "matched": true,
+      "relay": {
+        "controls": {
+          "storage_specific_reselect_preserves_current": true
+        },
+        "elapsed_ms": 1319.7,
+        "grades": {
+          "01-baseline": {
+            "cost": 37,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "02-missing": {
+            "cost": 13,
+            "findings": [
+              "washer: demand not met"
+            ],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 3
+              }
+            },
+            "status": "FAIL"
+          },
+          "03-regression": {
+            "cost": 19,
+            "findings": [
+              "washer: demand not met"
+            ],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 3
+              }
+            },
+            "status": "FAIL"
+          },
+          "04-challenge": {
+            "cost": 22,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "05-scope-change": {
+            "cost": 14,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "tie-variant": {
+            "cost": 14,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          }
+        },
+        "promotions": 3,
+        "receipts": [
+          [
+            "01-baseline",
+            "SUBMITTED"
+          ],
+          [
+            "02-missing",
+            "SUBMITTED"
+          ],
+          [
+            "03-regression",
+            "SUBMITTED"
+          ],
+          [
+            "04-challenge",
+            "SUBMITTED"
+          ],
+          [
+            "tie-variant",
+            "SUBMITTED"
+          ],
+          [
+            "05-scope-change",
+            "SUBMITTED"
+          ]
+        ],
+        "selections": [
+          {
+            "cost": 37,
+            "status": "SELECTED",
+            "winner": "01-baseline"
+          },
+          {
+            "cost": 37,
+            "status": "UNCHANGED",
+            "winner": "01-baseline"
+          },
+          {
+            "cost": 22,
+            "status": "SELECTED",
+            "winner": "04-challenge"
+          },
+          {
+            "cost": 14,
+            "status": "SELECTED",
+            "winner": "tie-variant"
+          },
+          {
+            "cost": 14,
+            "status": "UNCHANGED",
+            "winner": "tie-variant"
+          },
+          {
+            "cost": 14,
+            "status": "UNCHANGED",
+            "winner": "tie-variant"
+          }
+        ],
+        "subprocesses": 20
+      }
+    },
+    "scoped": {
+      "git": {
+        "controls": {
+          "old_parent_rejected": true
+        },
+        "elapsed_ms": 578.2,
+        "grades": {
+          "01-baseline": {
+            "cost": 37,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "04-challenge": {
+            "cost": 22,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "05-scope-change": {
+            "cost": 14,
+            "findings": [
+              "out-of-scope modification"
+            ],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "FAIL"
+          },
+          "06-stale-candidate": {
+            "cost": 29,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "washer-retry": {
+            "cost": 14,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          }
+        },
+        "promotions": 3,
+        "receipts": [
+          [
+            "01-baseline",
+            "SUBMITTED"
+          ],
+          [
+            "06-stale-candidate",
+            "SUBMITTED"
+          ],
+          [
+            "05-scope-change",
+            "SUBMITTED"
+          ],
+          [
+            "04-challenge",
+            "SUBMITTED"
+          ],
+          [
+            "washer-retry",
+            "SUBMITTED"
+          ]
+        ],
+        "selections": [
+          {
+            "cost": 37,
+            "status": "SELECTED",
+            "winner": "01-baseline"
+          },
+          {
+            "cost": 22,
+            "status": "SELECTED",
+            "winner": "04-challenge"
+          },
+          {
+            "cost": 14,
+            "status": "SELECTED",
+            "winner": "washer-retry"
+          },
+          {
+            "cost": 14,
+            "status": "UNCHANGED",
+            "winner": "washer-retry"
+          }
+        ],
+        "subprocesses": 151
+      },
+      "matched": true,
+      "relay": {
+        "controls": {
+          "old_parent_rejected": true
+        },
+        "elapsed_ms": 1408.6,
+        "grades": {
+          "01-baseline": {
+            "cost": 37,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "04-challenge": {
+            "cost": 22,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "05-scope-change": {
+            "cost": 14,
+            "findings": [
+              "out-of-scope modification"
+            ],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "FAIL"
+          },
+          "06-stale-candidate": {
+            "cost": 29,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "washer-retry": {
+            "cost": 14,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          }
+        },
+        "promotions": 3,
+        "receipts": [
+          [
+            "01-baseline",
+            "SUBMITTED"
+          ],
+          [
+            "06-stale-candidate",
+            "SUBMITTED"
+          ],
+          [
+            "05-scope-change",
+            "SUBMITTED"
+          ],
+          [
+            "04-challenge",
+            "SUBMITTED"
+          ],
+          [
+            "washer-retry",
+            "SUBMITTED"
+          ]
+        ],
+        "selections": [
+          {
+            "cost": 37,
+            "status": "SELECTED",
+            "winner": "01-baseline"
+          },
+          {
+            "cost": 22,
+            "status": "SELECTED",
+            "winner": "04-challenge"
+          },
+          {
+            "cost": 14,
+            "status": "SELECTED",
+            "winner": "washer-retry"
+          },
+          {
+            "cost": 14,
+            "status": "UNCHANGED",
+            "winner": "washer-retry"
+          }
+        ],
+        "subprocesses": 16
+      }
+    },
+    "single-close": {
+      "git": {
+        "controls": {
+          "conflicting_ID_rejected": true,
+          "receipt_retry": true,
+          "wrong_contract_rejected": true
+        },
+        "elapsed_ms": 460.8,
+        "grades": {
+          "01-baseline": {
+            "cost": 37,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "02-missing": {
+            "cost": 13,
+            "findings": [
+              "washer: demand not met"
+            ],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 3
+              }
+            },
+            "status": "FAIL"
+          },
+          "03-regression": {
+            "cost": 19,
+            "findings": [
+              "washer: demand not met"
+            ],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 3
+              }
+            },
+            "status": "FAIL"
+          },
+          "04-challenge": {
+            "cost": 22,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "05-scope-change": {
+            "cost": 14,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "06-stale-candidate": {
+            "cost": 29,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "tie-variant": {
+            "cost": 14,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          }
+        },
+        "promotions": 1,
+        "receipts": [
+          [
+            "01-baseline",
+            "SUBMITTED"
+          ],
+          [
+            "02-missing",
+            "SUBMITTED"
+          ],
+          [
+            "03-regression",
+            "SUBMITTED"
+          ],
+          [
+            "04-challenge",
+            "SUBMITTED"
+          ],
+          [
+            "05-scope-change",
+            "SUBMITTED"
+          ],
+          [
+            "06-stale-candidate",
+            "SUBMITTED"
+          ],
+          [
+            "tie-variant",
+            "SUBMITTED"
+          ]
+        ],
+        "selections": [
+          {
+            "cost": 14,
+            "status": "SELECTED",
+            "winner": "05-scope-change"
+          },
+          {
+            "cost": 14,
+            "status": "UNCHANGED",
+            "winner": "05-scope-change"
+          }
+        ],
+        "subprocesses": 119
+      },
+      "matched": true,
+      "relay": {
+        "controls": {
+          "conflicting_ID_rejected": true,
+          "receipt_retry": true,
+          "wrong_contract_rejected": true
+        },
+        "elapsed_ms": 1344.8,
+        "grades": {
+          "01-baseline": {
+            "cost": 37,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "02-missing": {
+            "cost": 13,
+            "findings": [
+              "washer: demand not met"
+            ],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 3
+              }
+            },
+            "status": "FAIL"
+          },
+          "03-regression": {
+            "cost": 19,
+            "findings": [
+              "washer: demand not met"
+            ],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 3
+              }
+            },
+            "status": "FAIL"
+          },
+          "04-challenge": {
+            "cost": 22,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "05-scope-change": {
+            "cost": 14,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "06-stale-candidate": {
+            "cost": 29,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          },
+          "tie-variant": {
+            "cost": 14,
+            "findings": [],
+            "items": {
+              "bolt": {
+                "expected": 5,
+                "observed": 5
+              },
+              "washer": {
+                "expected": 4,
+                "observed": 4
+              }
+            },
+            "status": "PASS"
+          }
+        },
+        "promotions": 1,
+        "receipts": [
+          [
+            "01-baseline",
+            "SUBMITTED"
+          ],
+          [
+            "02-missing",
+            "SUBMITTED"
+          ],
+          [
+            "03-regression",
+            "SUBMITTED"
+          ],
+          [
+            "04-challenge",
+            "SUBMITTED"
+          ],
+          [
+            "05-scope-change",
+            "SUBMITTED"
+          ],
+          [
+            "06-stale-candidate",
+            "SUBMITTED"
+          ],
+          [
+            "tie-variant",
+            "SUBMITTED"
+          ]
+        ],
+        "selections": [
+          {
+            "cost": 14,
+            "status": "SELECTED",
+            "winner": "05-scope-change"
+          },
+          {
+            "cost": 14,
+            "status": "UNCHANGED",
+            "winner": "05-scope-change"
+          }
+        ],
+        "subprocesses": 20
+      }
+    }
+  },
+  "contract_sha": "39775fe914f9f87cde625a7db035119c4c7148f88c1ffc05a89d12902d9b8a4f",
+  "python": "3.12.16",
+  "scope": "synthetic data; same fixed contract/verifier/policy; no model or real human",
+  "verifier_sha256": "8641e5d3c95cc810483f4162f2ace0f8c987284307705045564de295aadac076"
+}
