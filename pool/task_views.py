@@ -92,6 +92,35 @@ def handoff_deliveries(service, state, task, actor, claims):
     return list(refs.values())
 
 
+def handoff_remaining(state, task, transferred):
+    """Project only unresolved actionable return items bound to an authorized handoff ref."""
+    if not transferred:
+        return []
+    rows = []
+    for item in state.get("items", {}).values():
+        if (item.get("holder") != task["task_id"] or item.get("source_task") != task["task_id"]
+                or item.get("status") != "unresolved" or item.get("required") is not True
+                or item.get("kind") not in {"failed", "not-run"}):
+            continue
+        accepted = state.get("acceptances", {}).get(item["source_record"], {})
+        ref = accepted.get("manifest")
+        if (accepted.get("acceptance_id") != item["source_record"] or accepted.get("task_id") != task["task_id"]
+                or accepted.get("verdict") != "revision" or accepted.get("scope_version") != task["scope_version"]
+                or not ref or ref not in transferred or ref.get("sha256") != accepted.get("manifest_sha256")):
+            continue
+        predecessor = state.get("claims", {}).get(accepted.get("claim_id"), {})
+        delivery = predecessor.get("deliveries", {}).get(accepted.get("revision"), {})
+        if (predecessor.get("task_id") != task["task_id"] or delivery.get("scope_version") != task["scope_version"]
+                or delivery.get("manifest") != ref or delivery.get("manifest_sha256") != ref["sha256"]
+                or not any(check.get("id") == item.get("criterion") and check.get("status") == item["kind"]
+                           for check in accepted.get("checks", []))):
+            continue
+        rows.append({key: item[key] for key in ("item_id", "criterion", "description", "kind", "status", "required")} |
+                    {"source_claim_id": accepted["claim_id"], "source_revision": accepted["revision"],
+                     "manifest_sha256": ref["sha256"]})
+    return rows
+
+
 def task_view(service, state, task, actor):
     if not service.visible(state, task, actor):
         raise ClientError("任务不存在或无权查看", 404)
@@ -100,6 +129,7 @@ def task_view(service, state, task, actor):
     permitted = [c for c in claims if admin or actor in {c["origin"], task["receiver"]}]
     spec = rules.contract(task)
     project = rules.project_record(state, spec["project_id"]) if spec else None
+    transferred = handoff_deliveries(service, state, task, actor, claims)
     return {"task": {**task, "project_name": project["name"]} if project else task,
             "stage": stage(task, active_claim(state, task), state),
             "direct_close_allowed": rules.direct_closer(state, task, actor),
@@ -111,7 +141,8 @@ def task_view(service, state, task, actor):
                                   if row.get('executor_id') == actor],
             "delivery_reviews": service._delivery_reviews(state, task, [c for c in permitted if
                 actor in {c["origin"], task["receiver"]} or service.is_admin(actor) or rules.system_admin(state, actor)]),
-            "handoff_deliveries": handoff_deliveries(service, state, task, actor, claims),
+            "handoff_deliveries": transferred,
+            "handoff_remaining": handoff_remaining(state, task, transferred),
             "handoffs": service.handoffs(state, task) if any(c["origin"] == actor and c["L"] == "active"
                                                       for c in claims) or actor == task["receiver"] or admin else [],
             "qualification": service.qualification(state, task, actor)}

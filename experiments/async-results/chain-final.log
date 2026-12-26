@@ -1,0 +1,40 @@
+{"case": "actual ext4 qualification", "passed": true}
+{"case": "schema5 migration", "passed": true}
+{"case": "different-task active executor cannot read t1 prior file", "passed": true, "status": 404}
+{"case": "unassigned same-project peer cannot read t1", "passed": true, "status": 404}
+{"case": "B obtains exactly A explicit handoff manifest", "passed": true, "artifact_sha": "566696da2160d9a3a80bb717e6965a8c2d50ac49a5a35136f93e5fe0dd8466a2"}
+{"case": "B web task detail actionable remaining item, no private raw review rows", "passed": true}
+{"case": "B API actionable goal matches web detail", "passed": true}
+{"case": "other task active C sees no T1 derived goals", "passed": true}
+{"case": "B cannot read unrelated task claim record", "passed": true}
+{"case": "former B cannot read inherited A after handoff", "passed": true, "status": 404}
+{"case": "former B sees no derived remaining goals", "passed": true}
+{"case": "former B still reads own legitimate output", "passed": true}
+{"case": "before C claims t1 neither predecessor accessible", "passed": true, "status": 404}
+{"case": "C reads both explicit same-scope handoffs after persisted restart", "passed": true}
+{"case": "C raw handoffs bind independent A and B manifests", "passed": true}
+{"case": "prior A cannot read B output", "passed": true, "status": 404}
+{"case": "C owns unrelated t2 but cannot expose that claim to B", "passed": true}
+{"case": "C web task detail preserves both unresolved criteria without review rows", "passed": true}
+{"case": "C API goals equal authorized web items", "passed": true, "projected_rows": 2}
+{"case": "C goals bind both exact manifest digests", "passed": true}
+{"case": "actual client show returns goals without reviewer record", "passed": true}
+{"case": "snapshot projection exact before pure controls", "passed": true}
+{"case": "pure rejected nonrequired", "passed": true}
+{"case": "pure rejected resolved", "passed": true}
+{"case": "pure rejected other_holder", "passed": true}
+{"case": "pure rejected wrong_manifest", "passed": true}
+{"case": "pure rejected wrong_source_revision", "passed": true}
+{"case": "pure rejected old_review_scope", "passed": true}
+{"case": "pure rejected wrong_source_check", "passed": true}
+{"case": "pure controls did not change ledger snapshot", "passed": true}
+{"case": "actual executor revoke clears goals and derived access", "passed": true}
+{"case": "actual permission restore recovers same goals", "passed": true}
+{"case": "cancel request closes derived predecessor access", "passed": true, "status": 404}
+{"case": "cancel only affects selected task", "passed": true}
+{"case": "cancelled active claim has no derived goals", "passed": true}
+{"case": "scope initial actionable goal exists", "passed": true}
+{"case": "actual scope change clears goals and derived reads", "passed": true}
+{"case": "resolution initial actionable goal exists", "passed": true}
+{"case": "explicit external resolution clears goal while derived access remains", "passed": true}
+{"checks": 39, "observations": [{"case": "actual ext4 qualification", "passed": true}, {"case": "schema5 migration", "passed": true}, {"case": "different-task active executor cannot read t1 prior file", "passed": true, "status": 404}, {"case": "unassigned same-project peer cannot read t1", "passed": true, "status": 404}, {"case": "B obtains exactly A explicit handoff manifest", "passed": true, "artifact_sha": "566696da2160d9a3a80bb717e6965a8c2d50ac49a5a35136f93e5fe0dd8466a2"}, {"case": "B web task detail actionable remaining item, no private raw review rows", "passed": true}, {"case": "B API actionable goal matches web detail", "passed": true}, {"case": "other task active C sees no T1 derived goals", "passed": true}, {"case": "B cannot read unrelated task claim record", "passed": true}, {"case": "former B cannot read inherited A after handoff", "passed": true, "status": 404}, {"case": "former B sees no derived remaining goals", "passed": true}, {"case": "former B still reads own legitimate output", "passed": true}, {"case": "before C claims t1 neither predecessor accessible", "passed": true, "status": 404}, {"case": "C reads both explicit same-scope handoffs after persisted restart", "passed": true}, {"case": "C raw handoffs bind independent A and B manifests", "passed": true}, {"case": "prior A cannot read B output", "passed": true, "status": 404}, {"case": "C owns unrelated t2 but cannot expose that claim to B", "passed": true}, {"case": "C web task detail preserves both unresolved criteria without review rows", "passed": true}, {"case": "C API goals equal authorized web items", "passed": true, "projected_rows": 2}, {"case": "C goals bind both exact manifest digests", "passed": true}, {"case": "actual client show returns goals without reviewer record", "passed": true}, {"case": "snapshot projection exact before pure controls", "passed": true}, {"case": "pure rejected nonrequired", "passed": true}, {"case": "pure rejected resolved", "passed": true}, {"case": "pure rejected other_holder", "passed": true}, {"case": "pure rejected wrong_manifest", "passed": true}, {"case": "pure rejected wrong_source_revision", "passed": true}, {"case": "pure rejected old_review_scope", "passed": true}, {"case": "pure rejected wrong_source_check", "passed": true}, {"case": "pure controls did not change ledger snapshot", "passed": true}, {"case": "actual executor revoke clears goals and derived access", "passed": true}, {"case": "actual permission restore recovers same goals", "passed": true}, {"case": "cancel request closes derived predecessor access", "passed": true, "status": 404}, {"case": "cancel only affects selected task", "passed": true}, {"case": "cancelled active claim has no derived goals", "passed": true}, {"case": "scope initial actionable goal exists", "passed": true}, {"case": "actual scope change clears goals and derived reads", "passed": true}, {"case": "resolution initial actionable goal exists", "passed": true}, {"case": "explicit external resolution clears goal while derived access remains", "passed": true}]}
