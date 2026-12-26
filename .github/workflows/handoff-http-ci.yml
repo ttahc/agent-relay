@@ -1,0 +1,55 @@
+name: Scoped handoff HTTP qualification
+on:
+  push:
+    branches: [research/handoff-http-ci-v01]
+    paths:
+      - '.github/workflows/handoff-http-ci.yml'
+      - 'experiments/async-results/verify_handoff_http.py'
+permissions:
+  contents: read
+jobs:
+  http-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13'
+      - name: Inspect runner filesystem and isolate test store
+        shell: bash
+        run: |
+          python --version
+          findmnt -T "$GITHUB_WORKSPACE" -o TARGET,SOURCE,FSTYPE
+          findmnt -T /tmp -o TARGET,SOURCE,FSTYPE
+          root=/tmp
+          if [ "$(findmnt -T "$root" -n -o FSTYPE)" != ext4 ] && [ "$(findmnt -T "$HOME" -n -o FSTYPE)" = ext4 ]; then
+            root="$HOME"
+          fi
+          parent=$(mktemp -d "$root"/relay-http-ci-XXXXXX)
+          echo "TASKPOOL_VERIFY_TMP=$parent" >> "$GITHUB_ENV"
+          findmnt -T "$parent" -o TARGET,SOURCE,FSTYPE
+      - name: Build and run official HTTP suites
+        run: python -B run_checks.py --only verify_phase1,verify_round,verify_assistant_integration --output "$RUNNER_TEMP/handoff-http-checks" --timeout 300
+      - name: New handoff HTTP smoke
+        if: ${{ always() }}
+        run: python -B experiments/async-results/verify_handoff_http.py
+      - name: Print official qualification and safe test markers
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          for file in "$RUNNER_TEMP"/handoff-http-checks/logs/verify*.log; do
+            test -f "$file" || continue
+            printf '\n=== %s ===\n' "$(basename "$file")"
+            grep -E '^(PASS |BUILD_OK|ANCESTOR_REPLACEMENT_REJECTED_IMMEDIATELY|COMBINED_DELIVERY_RETURN_REVIEW_CLOSE_OK|OBSERVER_READ_ONLY_AND_REPORTER_FEEDBACK_OK|QUEUED_CAPABILITY_RECHECKS_REVOKED_PERMISSION|[0-9]+ .*checks passed)' "$file" || true
+          done
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"handoff-http-checks/reports/verify_round.json"
+          if p.is_file():
+              obj=json.loads(p.read_text())
+              print("ROUND_BACKEND",obj.get("backend"),"QUALIFICATION",obj.get("qualification"),"CASES",len(obj.get("cases",{})))
+          PY
