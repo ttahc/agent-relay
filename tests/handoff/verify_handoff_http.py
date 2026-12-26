@@ -25,7 +25,7 @@ def claim(person,tid):
 
 class DownloadedClient:
     """Separate fresh client workspace, bootstrapped with an existing fixture account only."""
-    def __init__(self, directory, url, token, archive):
+    def __init__(self, directory, url, token, archive, certificate_sha256=None):
         self.directory=directory
         self.directory.mkdir(mode=0o700)
         assert not any(self.directory.iterdir())
@@ -34,13 +34,15 @@ class DownloadedClient:
         self.credential=self.directory/"credential.json"
         fd=os.open(self.credential,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
         with os.fdopen(fd,"w",encoding="utf-8") as stream:
-            json.dump({"url":url.removesuffix("/v1"),"token":token},stream)
+            json.dump({"url":url.removesuffix("/v1"),"token":token,
+                       "certificate_sha256":certificate_sha256},stream)
+        self.loopback_flags=["--allow-loopback"] if url.startswith("http:") else []
         self.script=self.directory/"ops/round-client.py"
 
     def cli(self,*args,expect=0):
         env={key:value for key,value in os.environ.items() if key not in ("PYTHONPATH","PYTHONHOME")}
         result=subprocess.run([sys.executable,"-I","-B","-X","utf8",str(self.script),
-            "--state",str(self.credential),"--allow-loopback",*map(str,args)],cwd=self.directory,
+            "--state",str(self.credential),*self.loopback_flags,*map(str,args)],cwd=self.directory,
             env=env,capture_output=True,text=True,encoding="utf-8",timeout=45)
         if expect is not None and result.returncode!=expect:
             raise AssertionError((args[0],result.returncode,result.stderr[-800:]))
@@ -58,37 +60,41 @@ class DownloadedClient:
                 and (downloaded is None or all(row["path"] not in (ref["path"],path)
                                                for row in downloaded["files"])))
 
+def prepare_handoff(project):
+    with zipfile.ZipFile(ROOT/"dist/task-pool-local.zip") as z:z.extractall(project)
+    initial,tokens,password=setup(project)
+    check("HTTP fixture qualified storage 33 checks",initial["qualification_passed"]==33)
+    # Existing normal server lifecycle; no service or filesystem guard bypass.
+    with server(project) as (_,url):
+        admin,a,b,c,reviewer=auth(project,url,tokens,password)
+        for worker,name in ((a,"worker-a"),(b,"worker-b"),(c,"worker-c")):
+            bind(admin,name,"executor");capability(worker,name)
+        bind(admin,"reviewer","receiver")
+    migrated=command(project,"security-migrate","--target","5","--request-id","http-fixture-migrate")
+    check("HTTP fixture migrated security schema 5",migrated["security_schema"]==5)
+    with server(project) as (_,url):
+        admin,a,b,c,reviewer=auth(project,url,tokens,password)
+        tid=register(admin,"reviewer",title="Synthetic HTTP cold handoff",criteria=["ready","format"])["task_id"]
+        control(admin,"task-publish",a.get("tasks/"+tid)["task"])
+        first=claim(a,tid);raw=b"synthetic independent HTTP artifact\n"
+        sealed=a.post("deliver-files",**claim_args(first),files=[{"name":"output.md","content":base64.b64encode(raw).decode()}],
+                      stop_evidence="synthetic producer actually stopped")
+        rev,record=next(reversed(sealed["claim"]["deliveries"].items()))
+        ref=record["manifest"];path=ref["path"].rsplit("/",1)[0]+"/output.md"
+        check("authorized HTTP reviewer reads exact output",artifact(url,tokens["reviewer"],path)==(200,raw))
+        reason="replace stale metadata field"
+        reviewer.post("return",claim_id=sealed["claim"]["claim_id"],revision=rev,manifest_sha256=ref["sha256"],
+                      criterion="ready",criteria=["ready"],reason=reason)
+        a.post("handoff",**claim_args({"claim":a.get("tasks/"+tid)["claims"][-1]}),
+               notes="Prior files sealed; see recorded required work.",stop_evidence="synthetic stopped")
+        check("unassigned HTTP successor denied inherited file",artifact(url,tokens["worker-b"],path)[0]==404)
+    return tokens,password,tid,raw,sealed,rev,ref,path,reason
+
 def run():
     parent=Path(os.environ.get("TASKPOOL_VERIFY_TMP",ROOT/".state"));parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=parent,prefix="http-handoff-") as temp:
         project=Path(temp)
-        with zipfile.ZipFile(ROOT/"dist/task-pool-local.zip") as z:z.extractall(project)
-        initial,tokens,password=setup(project)
-        check("HTTP fixture qualified storage 33 checks",initial["qualification_passed"]==33)
-        # Existing normal server lifecycle; no service or filesystem guard bypass.
-        with server(project) as (_,url):
-            admin,a,b,c,reviewer=auth(project,url,tokens,password)
-            for worker,name in ((a,"worker-a"),(b,"worker-b"),(c,"worker-c")):
-                bind(admin,name,"executor");capability(worker,name)
-            bind(admin,"reviewer","receiver")
-        migrated=command(project,"security-migrate","--target","5","--request-id","http-fixture-migrate")
-        check("HTTP fixture migrated security schema 5",migrated["security_schema"]==5)
-        with server(project) as (_,url):
-            admin,a,b,c,reviewer=auth(project,url,tokens,password)
-            tid=register(admin,"reviewer",title="Synthetic HTTP cold handoff",criteria=["ready","format"])["task_id"]
-            control(admin,"task-publish",a.get("tasks/"+tid)["task"])
-            first=claim(a,tid);raw=b"synthetic independent HTTP artifact\n"
-            sealed=a.post("deliver-files",**claim_args(first),files=[{"name":"output.md","content":base64.b64encode(raw).decode()}],
-                          stop_evidence="synthetic producer actually stopped")
-            rev,record=next(reversed(sealed["claim"]["deliveries"].items()))
-            ref=record["manifest"];path=ref["path"].rsplit("/",1)[0]+"/output.md"
-            check("authorized HTTP reviewer reads exact output",artifact(url,tokens["reviewer"],path)==(200,raw))
-            reason="replace stale metadata field"
-            reviewer.post("return",claim_id=sealed["claim"]["claim_id"],revision=rev,manifest_sha256=ref["sha256"],
-                          criterion="ready",criteria=["ready"],reason=reason)
-            a.post("handoff",**claim_args({"claim":a.get("tasks/"+tid)["claims"][-1]}),
-                   notes="Prior files sealed; see recorded required work.",stop_evidence="synthetic stopped")
-            check("unassigned HTTP successor denied inherited file",artifact(url,tokens["worker-b"],path)[0]==404)
+        tokens,password,tid,raw,sealed,rev,ref,path,reason=prepare_handoff(project)
         # Restart actual process without carrying prior client memory.
         with server(project) as (_,url):
             admin,a,b,c,reviewer=auth(project,url,tokens,password)

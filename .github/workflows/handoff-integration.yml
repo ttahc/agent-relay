@@ -48,3 +48,6 @@ jobs:
       - name: Actual loopback HTTP handoff regression
         if: ${{ always() }}
         run: python -B tests/handoff/verify_handoff_http.py
+      - name: Real consistency snapshot and independent TLS restore of packaged-client handoff
+        if: ${{ always() }}
+        run: python -B tests/handoff/verify_handoff_restore.py
