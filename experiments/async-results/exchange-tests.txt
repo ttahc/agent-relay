@@ -1,0 +1,17 @@
+test_byte_retrieval_contract_report_decision (test_exchange.ExchangeTests.test_byte_retrieval_contract_report_decision) ... ok
+test_conflicting_reports_retained_and_not_interpreted (test_exchange.ExchangeTests.test_conflicting_reports_retained_and_not_interpreted) ... ok
+test_cross_instance_replay_rejected (test_exchange.ExchangeTests.test_cross_instance_replay_rejected) ... ok
+test_decision_needs_authority_exact_report_and_current_version (test_exchange.ExchangeTests.test_decision_needs_authority_exact_report_and_current_version) ... ok
+test_decline_does_not_change_current (test_exchange.ExchangeTests.test_decline_does_not_change_current) ... ok
+test_external_decider_not_cost_ranking (test_exchange.ExchangeTests.test_external_decider_not_cost_ranking) ... ok
+test_idempotency_conflicts_and_no_reopen_source (test_exchange.ExchangeTests.test_idempotency_conflicts_and_no_reopen_source) ... ok
+test_invalid_numbers_unicode_duplicate_fields_rejected_before_store (test_exchange.ExchangeTests.test_invalid_numbers_unicode_duplicate_fields_rejected_before_store) ... ok
+test_receipt_and_report_do_not_accept_and_no_select_command (test_exchange.ExchangeTests.test_receipt_and_report_do_not_accept_and_no_select_command) ... ok
+test_report_bound_to_exact_task_and_artifact (test_exchange.ExchangeTests.test_report_bound_to_exact_task_and_artifact) ... ok
+test_tampered_report_cannot_be_retrieved_or_decided (test_exchange.ExchangeTests.test_tampered_report_cannot_be_retrieved_or_decided) ... ok
+test_wrong_actor_and_submission_self_evaluation_rejected (test_exchange.ExchangeTests.test_wrong_actor_and_submission_self_evaluation_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.355s
+
+OK
