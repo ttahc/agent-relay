@@ -1,0 +1,50 @@
+name: Handoff integration candidate
+on:
+  push:
+    branches: [integration/handoff-v01]
+    paths:
+      - '.github/workflows/handoff-integration.yml'
+      - 'pool/task_views.py'
+      - 'pool/reads.py'
+      - 'ops/round-client.py'
+      - 'docs/AI客户端操作.md'
+      - 'tests/handoff/**'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Inspect real runner storage and isolate synthetic fixtures
+        shell: bash
+        run: |
+          python --version
+          node --version
+          root=/tmp
+          if [ "$(findmnt -T "$root" -n -o FSTYPE)" != ext4 ] && [ "$(findmnt -T "$HOME" -n -o FSTYPE)" = ext4 ]; then
+            root="$HOME"
+          fi
+          parent=$(mktemp -d "$root"/ar-XXXXXX)
+          echo "TASKPOOL_VERIFY_TMP=$parent" >> "$GITHUB_ENV"
+          findmnt -T "$parent" -o TARGET,SOURCE,FSTYPE
+      - name: Build and run all existing checks except 24h soak
+        run: python -B run_checks.py --output "$RUNNER_TEMP/handoff-candidate-checks"
+      - name: Direct actual ext4 Service handoff regression
+        if: ${{ always() }}
+        run: python -B tests/handoff/verify_cold_service.py
+      - name: Actual ext4 multi-successor and remaining-goal regression
+        if: ${{ always() }}
+        run: python -B tests/handoff/verify_handoff_chain.py
+      - name: Actual loopback HTTP handoff regression
+        if: ${{ always() }}
+        run: python -B tests/handoff/verify_handoff_http.py

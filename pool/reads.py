@@ -447,6 +447,11 @@ def stored_file(r, argument):
                     refs.append(ref)
                 elif argument.startswith(ref["path"].rsplit("/", 1)[0] + "/"):
                     refs += service.delivery_refs(ref)
+        for ref in view.get("handoff_deliveries", []):
+            if argument == ref["path"]:
+                refs.append(ref)
+            elif argument.startswith(ref["path"].rsplit("/", 1)[0] + "/"):
+                refs += service.delivery_refs(ref)
         for ref in refs:
             if argument == ref["path"]:
                 return service.checked_file(ref)

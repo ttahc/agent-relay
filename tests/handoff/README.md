@@ -1,0 +1,22 @@
+# Handoff integration candidate
+
+This independent candidate is based directly on main `59712e058a681a5994d29f1b2c1e11c2a97fc163`. It contains only the verified handoff access/remaining-goal production changes, operation manual note and three targeted synthetic regression fixtures plus a scoped CI workflow. No experimental scoring framework, research databases, generated logs or historical toy artifacts are part of the candidate.
+
+On a genuinely qualified local ext4 Linux volume with Python 3.13+ (and Node 22 for the project's existing checks), run:
+
+```sh
+python -B run_checks.py
+python -B tests/handoff/verify_cold_service.py
+python -B tests/handoff/verify_handoff_chain.py
+python -B tests/handoff/verify_handoff_http.py
+```
+
+Set `TASKPOOL_VERIFY_TMP` to an isolated qualified local directory if needed. For actual HTTP the production service also requires its ordinary AF_UNIX lifecycle control. Do not bypass either guard. The tests use a new disposable file-backed ledger, synthetic identities and bytes; no production data, network service, secrets or model calls. Direct Service tests are not HTTP; the third fixture exercises normal actual server process and loopback HTTP. The 24-hour soak, remote TLS/LAN and formal rootless deployment are separate gates.
+
+The source fixes and earlier external evidence are recorded in the independent research branches:
+
+- [Actual service integration](https://github.com/ttahc/agent-relay/blob/research/cold-handoff-integration-v01/experiments/async-results/service-integration-report.md)
+- [Multiple handoffs and minimal unresolved required goals](https://github.com/ttahc/agent-relay/blob/research/handoff-remaining-v01/experiments/async-results/handoff-chain-report.md)
+- [Successful public standard runner HTTP qualification](https://github.com/ttahc/agent-relay/blob/research/handoff-http-ci-v01/experiments/async-results/handoff-http-ci-report.md)
+
+The candidate does not grant historical review rights, score outcomes, auto-accept work, or alter physical resource permissions. It is not merged or deployed.
