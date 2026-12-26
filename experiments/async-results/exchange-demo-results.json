@@ -1,0 +1,288 @@
+{
+  "audit": {
+    "events": [
+      {
+        "data": {
+          "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+        },
+        "kind": "initialized",
+        "seq": 1
+      },
+      {
+        "data": {
+          "actor": "fixture-worker",
+          "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+          "id": "01-baseline",
+          "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+        },
+        "kind": "delivery_received",
+        "seq": 2
+      },
+      {
+        "data": {
+          "candidate": "01-baseline",
+          "report_id": "eval-a-01-baseline",
+          "report_sha": "8e75537d7cfdc9a152bdd0e8ece255dd1e73953288ab524e79c1cc9068f0b714"
+        },
+        "kind": "external_report_recorded",
+        "seq": 3
+      },
+      {
+        "data": {
+          "candidate": "01-baseline",
+          "report_id": "eval-b-01-baseline",
+          "report_sha": "a847e0eb946f218e007ffa4db0dcdc9cd3e81193830aa664c5b94e955ebbe26c"
+        },
+        "kind": "external_report_recorded",
+        "seq": 4
+      },
+      {
+        "data": {
+          "actor": "fixture-worker",
+          "artifact_sha": "5ae2fb81d3dad561ecd58d9a41ea72adf8d279b81087e8c79cfeda28bc9fc42c",
+          "id": "03-regression",
+          "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+        },
+        "kind": "delivery_received",
+        "seq": 5
+      },
+      {
+        "data": {
+          "candidate": "03-regression",
+          "report_id": "eval-a-03-regression",
+          "report_sha": "240ba8d333dc9988a494a9d57bf83fbf7a80702d58af5a64d9c95159d2afc148"
+        },
+        "kind": "external_report_recorded",
+        "seq": 6
+      },
+      {
+        "data": {
+          "candidate": "03-regression",
+          "report_id": "eval-b-03-regression",
+          "report_sha": "c8616b423b7631e47c3d724fef79ec11ca7a117c1a6adc9b07733a87c7ab44d9"
+        },
+        "kind": "external_report_recorded",
+        "seq": 7
+      },
+      {
+        "data": {
+          "actor": "fixture-worker",
+          "artifact_sha": "4c36b941d6305f2d885d5a9f068d5cd01c69046f466e007395af778cfcf62c52",
+          "id": "05-scope-change",
+          "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+        },
+        "kind": "delivery_received",
+        "seq": 8
+      },
+      {
+        "data": {
+          "candidate": "05-scope-change",
+          "report_id": "eval-a-05-scope-change",
+          "report_sha": "725b7b4822260872f4b81f9929e6ccdf67a9bf12f4938c482f1e8cf94217c061"
+        },
+        "kind": "external_report_recorded",
+        "seq": 9
+      },
+      {
+        "data": {
+          "candidate": "05-scope-change",
+          "report_id": "eval-b-05-scope-change",
+          "report_sha": "fdaaf029ba9d15938a24b471172aaecba4389e6dce8298cd8836d3601c0ee300"
+        },
+        "kind": "external_report_recorded",
+        "seq": 10
+      },
+      {
+        "data": {
+          "candidate": "01-baseline",
+          "decision": "ACCEPT",
+          "decision_id": "fixture-d1",
+          "decision_sha": "e94c305d78c7a8edcf50e1b247a3a8528e1470444809af8a04c6cb509166d234"
+        },
+        "kind": "external_decision_recorded",
+        "seq": 11
+      }
+    ]
+  },
+  "automatic_decision_before_owner": null,
+  "final": {
+    "current_external_decision": {
+      "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+      "candidate": "01-baseline",
+      "decider": "fixture-owner",
+      "decision": "ACCEPT",
+      "decision_id": "fixture-d1",
+      "expected_current": null,
+      "note": "Synthetic demonstration: choose baseline regardless of external cost; not Ahc's decision.",
+      "reports": [
+        {
+          "id": "eval-a-01-baseline",
+          "sha256": "8e75537d7cfdc9a152bdd0e8ece255dd1e73953288ab524e79c1cc9068f0b714"
+        },
+        {
+          "id": "eval-b-01-baseline",
+          "sha256": "a847e0eb946f218e007ffa4db0dcdc9cd3e81193830aa664c5b94e955ebbe26c"
+        }
+      ],
+      "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+    },
+    "decisions": [
+      {
+        "external_decision": {
+          "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+          "candidate": "01-baseline",
+          "decider": "fixture-owner",
+          "decision": "ACCEPT",
+          "decision_id": "fixture-d1",
+          "expected_current": null,
+          "note": "Synthetic demonstration: choose baseline regardless of external cost; not Ahc's decision.",
+          "reports": [
+            {
+              "id": "eval-a-01-baseline",
+              "sha256": "8e75537d7cfdc9a152bdd0e8ece255dd1e73953288ab524e79c1cc9068f0b714"
+            },
+            {
+              "id": "eval-b-01-baseline",
+              "sha256": "a847e0eb946f218e007ffa4db0dcdc9cd3e81193830aa664c5b94e955ebbe26c"
+            }
+          ],
+          "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+        },
+        "id": "fixture-d1",
+        "sha256": "e94c305d78c7a8edcf50e1b247a3a8528e1470444809af8a04c6cb509166d234"
+      }
+    ],
+    "deliveries": [
+      {
+        "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+        "id": "01-baseline",
+        "state": "RECEIVED"
+      },
+      {
+        "artifact_sha": "5ae2fb81d3dad561ecd58d9a41ea72adf8d279b81087e8c79cfeda28bc9fc42c",
+        "id": "03-regression",
+        "state": "RECEIVED"
+      },
+      {
+        "artifact_sha": "4c36b941d6305f2d885d5a9f068d5cd01c69046f466e007395af778cfcf62c52",
+        "id": "05-scope-change",
+        "state": "RECEIVED"
+      }
+    ],
+    "policy": {
+      "contract_sha": "53d00308802d41d7fd4943fa274d13c6c7ae664eef96595f46b22d76e75ca336",
+      "decider": "fixture-owner",
+      "evaluators": [
+        "eval-a",
+        "eval-b"
+      ],
+      "exchange_id": "9b94b7fda7e64ccdafd857bfff2fd24a"
+    },
+    "reports": [
+      {
+        "external_report": {
+          "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+          "candidate": "01-baseline",
+          "evaluator": "eval-a",
+          "evidence": {
+            "cost": 37,
+            "note": "bolt 5/5 fast; washer 4/4 fast; within stock",
+            "source": "independent Dot internal subagent simulation, 2026-12-26",
+            "verdict": "PASS"
+          },
+          "report_id": "eval-a-01-baseline",
+          "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+        },
+        "id": "eval-a-01-baseline",
+        "sha256": "8e75537d7cfdc9a152bdd0e8ece255dd1e73953288ab524e79c1cc9068f0b714"
+      },
+      {
+        "external_report": {
+          "artifact_sha": "5ae2fb81d3dad561ecd58d9a41ea72adf8d279b81087e8c79cfeda28bc9fc42c",
+          "candidate": "03-regression",
+          "evaluator": "eval-a",
+          "evidence": {
+            "note": "bolt 5/5 economy; washer 3/4 fast; one missing",
+            "observed_partial_cost": 19,
+            "source": "independent Dot internal subagent simulation, 2026-12-26",
+            "verdict": "FAIL"
+          },
+          "report_id": "eval-a-03-regression",
+          "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+        },
+        "id": "eval-a-03-regression",
+        "sha256": "240ba8d333dc9988a494a9d57bf83fbf7a80702d58af5a64d9c95159d2afc148"
+      },
+      {
+        "external_report": {
+          "artifact_sha": "4c36b941d6305f2d885d5a9f068d5cd01c69046f466e007395af778cfcf62c52",
+          "candidate": "05-scope-change",
+          "evaluator": "eval-a",
+          "evidence": {
+            "cost": 14,
+            "note": "bolt 5/5 economy; washer 4/4 economy; overall contract only; not evaluation of challenge scope",
+            "source": "independent Dot internal subagent simulation, 2026-12-26",
+            "verdict": "PASS"
+          },
+          "report_id": "eval-a-05-scope-change",
+          "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+        },
+        "id": "eval-a-05-scope-change",
+        "sha256": "725b7b4822260872f4b81f9929e6ccdf67a9bf12f4938c482f1e8cf94217c061"
+      },
+      {
+        "external_report": {
+          "artifact_sha": "b1f6145faecf2978505a21b5d5d093afe2b34d077f54610529712abc0b2bfd30",
+          "candidate": "01-baseline",
+          "evaluator": "eval-b",
+          "evidence": {
+            "cost": 37,
+            "note": "bolt 5/5 fast; washer 4/4 fast; within stock",
+            "source": "independent Dot internal subagent simulation, 2026-12-26",
+            "verdict": "PASS"
+          },
+          "report_id": "eval-b-01-baseline",
+          "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+        },
+        "id": "eval-b-01-baseline",
+        "sha256": "a847e0eb946f218e007ffa4db0dcdc9cd3e81193830aa664c5b94e955ebbe26c"
+      },
+      {
+        "external_report": {
+          "artifact_sha": "5ae2fb81d3dad561ecd58d9a41ea72adf8d279b81087e8c79cfeda28bc9fc42c",
+          "candidate": "03-regression",
+          "evaluator": "eval-b",
+          "evidence": {
+            "note": "bolt 5/5 economy; washer 3/4 fast; one missing",
+            "observed_partial_cost": 19,
+            "source": "independent Dot internal subagent simulation, 2026-12-26",
+            "verdict": "FAIL"
+          },
+          "report_id": "eval-b-03-regression",
+          "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+        },
+        "id": "eval-b-03-regression",
+        "sha256": "c8616b423b7631e47c3d724fef79ec11ca7a117c1a6adc9b07733a87c7ab44d9"
+      },
+      {
+        "external_report": {
+          "artifact_sha": "4c36b941d6305f2d885d5a9f068d5cd01c69046f466e007395af778cfcf62c52",
+          "candidate": "05-scope-change",
+          "evaluator": "eval-b",
+          "evidence": {
+            "cost": 14,
+            "note": "bolt 5/5 economy; washer 4/4 economy; overall contract only; not evaluation of challenge scope; a bolt-only challenge would be out of scope",
+            "source": "independent Dot internal subagent simulation, 2026-12-26",
+            "verdict": "PASS"
+          },
+          "report_id": "eval-b-05-scope-change",
+          "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+        },
+        "id": "eval-b-05-scope-change",
+        "sha256": "fdaaf029ba9d15938a24b471172aaecba4389e6dce8298cd8836d3601c0ee300"
+      }
+    ],
+    "task_sha": "696fbf459598222c97f608d8612086c60f3f259f978a035f188728d8af0cbad4"
+  },
+  "scope": "internal subagent evaluation notes replayed through real local CLI; no external Qoder session"
+}
