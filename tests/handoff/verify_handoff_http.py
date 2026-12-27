@@ -60,7 +60,7 @@ class DownloadedClient:
                 and (downloaded is None or all(row["path"] not in (ref["path"],path)
                                                for row in downloaded["files"])))
 
-def prepare_handoff(project):
+def prepare_handoff(project, protected=None):
     with zipfile.ZipFile(ROOT/"dist/task-pool-local.zip") as z:z.extractall(project)
     initial,tokens,password=setup(project)
     check("HTTP fixture qualified storage 33 checks",initial["qualification_passed"]==33)
@@ -76,17 +76,37 @@ def prepare_handoff(project):
         admin,a,b,c,reviewer=auth(project,url,tokens,password)
         tid=register(admin,"reviewer",title="Synthetic HTTP cold handoff",criteria=["ready","format"])["task_id"]
         control(admin,"task-publish",a.get("tasks/"+tid)["task"])
-        first=claim(a,tid);raw=b"synthetic independent HTTP artifact\n"
-        sealed=a.post("deliver-files",**claim_args(first),files=[{"name":"output.md","content":base64.b64encode(raw).decode()}],
-                      stop_evidence="synthetic producer actually stopped")
+        if protected is None:
+            first=claim(a,tid);raw=b"synthetic independent HTTP artifact\n"
+            sealed=a.post("deliver-files",**claim_args(first),files=[{"name":"output.md","content":base64.b64encode(raw).decode()}],
+                          stop_evidence="synthetic producer actually stopped")
+        else:
+            # Cross-runner producer uses the same ordinary published CLI that the successor will use.
+            status,bundle=call(url.removesuffix("/v1")+"/ai-client.zip",raw=True)
+            check("source producer served package equals clean build",status==200
+                  and bundle==(ROOT/"dist/taskpool-ai-client.zip").read_bytes())
+            producer=DownloadedClient(project/"fresh-producer",url,tokens["worker-a"],bundle)
+            check("source ordinary producer authenticates independently",producer.cli("whoami")["executor_id"]=="worker-a")
+            first=producer.cli("claim",tid);raw=b"status=stale\n"
+            output=producer.directory/"output.md";output.write_bytes(raw)
+            keep=producer.directory/"protected.md";keep.write_bytes(protected)
+            sealed=producer.cli("deliver",tid,"--file",output,"--file",keep,
+                                "--stop-evidence","synthetic producer actually stopped")
         rev,record=next(reversed(sealed["claim"]["deliveries"].items()))
         ref=record["manifest"];path=ref["path"].rsplit("/",1)[0]+"/output.md"
         check("authorized HTTP reviewer reads exact output",artifact(url,tokens["reviewer"],path)==(200,raw))
+        if protected is not None:
+            keep_path=path.rsplit("/",1)[0]+"/protected.md"
+            check("external source checker verifies protected portion",artifact(url,tokens["reviewer"],keep_path)==(200,protected))
         reason="replace stale metadata field"
         reviewer.post("return",claim_id=sealed["claim"]["claim_id"],revision=rev,manifest_sha256=ref["sha256"],
                       criterion="ready",criteria=["ready"],reason=reason)
-        a.post("handoff",**claim_args({"claim":a.get("tasks/"+tid)["claims"][-1]}),
-               notes="Prior files sealed; see recorded required work.",stop_evidence="synthetic stopped")
+        if protected is None:
+            a.post("handoff",**claim_args({"claim":a.get("tasks/"+tid)["claims"][-1]}),
+                   notes="Prior files sealed; see recorded required work.",stop_evidence="synthetic stopped")
+        else:
+            producer.cli("handoff",tid,"--notes","Prior files sealed; see recorded required work.",
+                         "--evidence","synthetic stopped")
         check("unassigned HTTP successor denied inherited file",artifact(url,tokens["worker-b"],path)[0]==404)
     return tokens,password,tid,raw,sealed,rev,ref,path,reason
 
