@@ -71,7 +71,7 @@ def run():
                     print("TRANSIENT_MARKER_TIMER",marker_ok,"marker_mode",oct(stat.S_IMODE(marker.stat().st_mode)) if marker.exists() else None,flush=True)
             finally:probe("remove only fixture transient units",["systemctl","--user","stop",timer,service])
     else:print("TIMER_BLOCKED","no existing user manager; no linger or host service changes",flush=True)
-    print("ROOTLESS_PREFLIGHT_RESULT",json.dumps({"actual_host":"Ubuntu runner (not Debian target)","uid":uid,"rootless_engine":rootless,
+    print("ROOTLESS_PREFLIGHT_RESULT",json.dumps({"scope":"isolated host capability preflight, not production","uid":uid,"rootless_engine":rootless,
           "rootless_namespace":namespace,"private_ext4":ext4,"user_manager":manager_ok,"transient_marker_timer":marker_ok}),flush=True)
     return 0 if rootless and namespace and ext4 and marker_ok else 1
 

@@ -1,4 +1,4 @@
-name: Handoff integration candidate
+name: Agent Relay integration candidate
 on:
   push:
     branches: [integration/handoff-v01]
@@ -144,3 +144,44 @@ jobs:
       - name: Remove disposable local private transport key
         if: ${{ always() }}
         run: rm -f "$RUNNER_TEMP/relay-cross-receiver/private/recipient-key.pem"
+  rootless-deployment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13'
+      - name: Use preinstalled local Podman or ordinary official package
+        shell: bash
+        run: |
+          if ! command -v podman >/dev/null; then
+            sudo -n apt-get update
+            sudo -n apt-get install -y podman uidmap
+          fi
+      - name: Isolate real runner storage
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          root=/tmp
+          if [ "$(findmnt -T "$root" -n -o FSTYPE)" != ext4 ] && [ "$(findmnt -T "$HOME" -n -o FSTYPE)" = ext4 ]; then
+            root="$HOME"
+          fi
+          parent=$(mktemp -d "$root"/ar-rootless-XXXXXX)
+          echo "TASKPOOL_VERIFY_TMP=$parent" >> "$GITHUB_ENV"
+      - name: Probe actual rootless engine and existing user timer without changing host security
+        if: ${{ always() }}
+        run: python -B tests/deployment/rootless_preflight.py
+      - name: Independently build fixed reference packages
+        if: ${{ always() }}
+        run: python -B build.py
+      - name: Existing package and release regression checks
+        if: ${{ always() }}
+        run: |
+          python -B verify_container_build.py
+          python -B verify_release_runner.py
+      - name: Actual rootless project image, formal persistent user timer and relocated container recovery
+        if: ${{ always() }}
+        run: python -B tests/deployment/verify_rootless_backup.py run

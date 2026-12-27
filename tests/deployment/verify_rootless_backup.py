@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actual rootless container + transient user timer + independent recovery fixture.
+"""Actual rootless container + formal persistent user timer + independent recovery fixture.
 
 No persistent production installer, no host security/linger changes, no privilege elevation
 or public listener. The second container deliberately uses a different application root
@@ -138,7 +138,7 @@ def tls_admin(url,trust,project):
     return browser_admin_api(project,browser)
 
 def private_backup(container,archive,tag,expected_head,output):
-    # Called from the actual transient user service, or explicitly marked direct fallback.
+    # Explicit direct fallback if an existing user manager is unavailable; not timer acceptance.
     receipt=parsed(pod("exec",container,"python","-B","/app/taskpool.py","upgrade-control","backup",
                        "--archive","/backup","--tag",tag,"--timeout","30",timeout=90))
     if receipt["ok"] is not True or receipt["status"]!="backed_up" or receipt["head"]!=expected_head or receipt["manifest"]!="/backup/"+tag+".json":
