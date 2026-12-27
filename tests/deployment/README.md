@@ -1,0 +1,3 @@
+# Cloud deployment preflight (research)
+
+This separate branch uses the standard public GitHub-hosted Ubuntu 24.04 runner, not the final Debian 13/Podman 5.4.2 host. No host security settings, linger configuration, privileged containers or production data are changed. The initial capability check observes the actual local engine, ordinary account and namespace, real ext4 bind candidate, existing user systemd manager and a short harmless transient timer. Failure is a blocked gate, not a deployment acceptance. A marker-timer pass does not prove a production backup timer, persistence across logout or restart, full container deployment, LAN connection or 24-hour soak. Container/backup/restore acceptance requires a separate actual service exercise if the host allows it.
