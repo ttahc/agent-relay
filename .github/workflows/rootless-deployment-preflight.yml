@@ -38,6 +38,11 @@ jobs:
       - name: Independently build fixed reference packages
         if: ${{ always() }}
         run: python -B build.py
-      - name: Actual rootless project image, user timer backup, and relocated container recovery
+      - name: Existing package and release regression checks
+        if: ${{ always() }}
+        run: |
+          python -B verify_container_build.py
+          python -B verify_release_runner.py
+      - name: Actual rootless project image, formal persistent user timer and relocated container recovery
         if: ${{ always() }}
         run: python -B tests/deployment/verify_rootless_backup.py run

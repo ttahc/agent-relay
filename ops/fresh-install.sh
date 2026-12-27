@@ -11,6 +11,8 @@
 #   AR_VOLUME         data volume name              (default agent-relay-data)
 #   AR_PORT           loopback host port            (default 18765)
 #   AR_TLS_NAME       service host name in the cert (default taskpool.test)
+#   AR_BACKUP_DIR     optional existing private rootless archive directory (0700, current user)
+#                     no backup mount is added unless explicitly supplied
 #   AR_PASSWORD_FILE  restricted file holding the first admin password;
 #                     omitted = typed interactively
 set -eu
@@ -27,6 +29,20 @@ port=${AR_PORT:-18765}
 tls_name=${AR_TLS_NAME:-taskpool.test}
 image=localhost/agent-relay:$version
 label=project=agent-relay
+backup_dir=${AR_BACKUP_DIR:-}
+
+if [ -n "$backup_dir" ]; then
+    if [ "$(id -u)" -eq 0 ] || [ -n "${CONTAINER_HOST:-}" ] || [ "$(podman --remote=false info --format '{{.Host.Security.Rootless}}')" != true ]; then
+        printf '%s\n' 'AR_BACKUP_DIR requires the ordinary local rootless Podman user.' >&2; exit 1
+    fi
+    python3 - "$backup_dir" <<'PY'
+import os, pathlib, stat, sys
+p=pathlib.Path(sys.argv[1])
+if (not p.is_absolute() or any(c in str(p) for c in ":\n\r") or p.resolve()!=p or any(x.is_symlink() for x in (p,*p.parents))
+        or not p.is_dir() or p.stat().st_uid!=os.getuid() or stat.S_IMODE(p.stat().st_mode)!=0o700):
+    raise SystemExit("AR_BACKUP_DIR must be an existing absolute private directory (0700, current rootless user), not a link.")
+PY
+fi
 
 if podman container exists "$name"; then
     printf 'Container %s already exists; this script only installs fresh.\n' "$name" >&2; exit 1
@@ -42,8 +58,15 @@ podman build -t "$image" .
 id=$(podman image inspect --format '{{.Id}}' "$image")
 podman volume create --label "$label" "$volume" >/dev/null
 
+run_container() {
+    if [ -n "$backup_dir" ]; then
+        podman --remote=false run --userns=keep-id:uid=10001,gid=10001 --user 10001:10001 "$@"
+    else
+        podman run "$@"
+    fi
+}
 one_shot() {
-    podman run --pull=never --rm --network none --read-only --cap-drop all \
+    run_container --pull=never --rm --network none --read-only --cap-drop all \
         --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,nodev,size=32m \
         -v "$volume:/app/.state:U" "$@"
 }
@@ -92,9 +115,11 @@ one_shot -e "AR_TLS_NAME=$tls_name" -e "AR_SAN=$san" --entrypoint /bin/sh "$imag
 ' > dist/agent-relay-cert.pem
 
 step 'Start service'
-podman run -d --pull=never --name "$name" --label "$label" \
+# The optional archive bind is explicit; the default deployment is unchanged.
+if [ -n "$backup_dir" ]; then set -- -v "$backup_dir:/backup:rw"; else set --; fi
+run_container -d --pull=never --name "$name" --label "$label" \
     --restart unless-stopped --read-only --cap-drop all --security-opt no-new-privileges \
-    --pids-limit 96 -p "127.0.0.1:$port:18443" -v "$volume:/app/.state" \
+    --pids-limit 96 -p "127.0.0.1:$port:18443" -v "$volume:/app/.state" "$@" \
     "$image" serve --port 18443 --lan-name "$tls_name" \
     --tls-cert /app/.state/tls/cert.pem --tls-key /app/.state/tls/key.pem >/dev/null
 

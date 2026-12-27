@@ -5,7 +5,7 @@ No persistent production installer, no host security/linger changes, no privileg
 or public listener. The second container deliberately uses a different application root
 to exercise the real ext4 location guard, not an identical internal mount name.
 """
-import argparse,json,os,shutil,ssl,stat,subprocess,sys,tempfile,time,uuid
+import argparse,datetime,json,os,shutil,ssl,stat,subprocess,sys,tempfile,time,uuid
 from http.client import HTTPSConnection
 from pathlib import Path
 from urllib.error import HTTPError,URLError
@@ -158,49 +158,124 @@ def user_manager():
     r=command("systemctl","--user","show","--property=Version","--value",expect=None)
     return r.returncode==0 and bool(text(r))
 
-def timed_backup(container,archive,head,root):
-    tag=TAG;output=root/"timer-result.json"
-    unit="relay-rootless-backup-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]
-    if user_manager():
-        timer=unit+".timer";service=unit+".service"
-        timer_created=command("systemd-run","--user","--unit",unit,"--on-active=3s","--timer-property=AccuracySec=1s",
-            "--property=Type=oneshot","--property=RemainAfterExit=yes","--property=UMask=0077",
-            "--property=WorkingDirectory="+str(ROOT),sys.executable,"-B",str(Path(__file__).resolve()),
-            "helper","--container",container,"--archive",archive,"--tag",tag,"--head",str(head),"--output",output,expect=None)
-        print("USER_BACKUP_TIMER_START",timer_created.returncode,timer_created.stderr.decode("utf-8",errors="replace")[-800:],flush=True)
-        if timer_created.returncode==0:
-            deadline=time.monotonic()+120
-            while time.monotonic()<deadline and not output.exists():
-                if text(command("systemctl","--user","is-failed",service,expect=None)).strip()=="failed":break
-                time.sleep(0.5)
-            # The receipt is written just before helper exit; wait for actual service completion.
-            if output.exists():
-                deadline=time.monotonic()+10
-                while time.monotonic()<deadline and text(command("systemctl","--user","show",service,"-p","SubState","--value",expect=None))!="exited":time.sleep(0.2)
-            tw=text(command("systemctl","--user","show",timer,"-p","LastTriggerUSec","-p","Result","-p","ActiveState",expect=None))
+def installer(*args,expect=0):
+    return command(sys.executable,"-B",ROOT/"ops/rootless-backup.py",*args,expect=expect,timeout=90)
+
+def timed_backup(container,archive,head,root,source,image):
+    if not user_manager():
+        print("FORMAL_USER_TIMER_BLOCKED","no existing user manager",flush=True)
+        return private_backup(container,archive,"rootless-direct-fallback",head,root/"direct-result.json"),False
+    # Test the formal installed persistent user units, not a transient test wrapper.
+    calendar=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(seconds=30)).strftime("%Y-%m-%d %H:%M:%S UTC")
+    unit="agent-relay-rootless-backup-"+container;timer=unit+".timer";service=unit+".service"
+    config_dir=Path(os.environ.get("XDG_CONFIG_HOME") or Path.home()/".config")
+    config_path=config_dir/"agent-relay/rootless-backup"/container/"config.json"
+    service_path=config_dir/"systemd/user"/service;timer_path=config_dir/"systemd/user"/timer
+    # A real unrelated stopped container has no /backup. It must not be touched.
+    sentinel=container+"-noarchive";unrelated=config_dir/"systemd/user"/("relay-unrelated-"+os.environ["GITHUB_RUN_ID"]+".service")
+    unrelated_raw=b"[Service]\nType=oneshot\nExecStart=/usr/bin/true\n"
+    wrong=root/"other-private-archive";wrong.mkdir(mode=0o700)
+    pod("create","--name",sentinel,"--network","none","--entrypoint","/bin/true",image)
+    installed=False
+    try:
+        missing=installer("install","--container",sentinel,"--archive",archive,"--calendar",calendar,expect=None)
+        check("formal installer rejects actual container lacking explicit /backup bind",
+              missing.returncode!=0 and b"/backup" in missing.stderr and pod("container","exists",sentinel,expect=None).returncode==0)
+        wrong_result=installer("install","--container",container,"--archive",wrong,"--calendar",calendar,expect=None)
+        check("formal installer rejects wrong private archive mount before creating units",
+              wrong_result.returncode!=0 and b"/backup" in wrong_result.stderr and not config_path.exists())
+        unrelated.parent.mkdir(parents=True,exist_ok=True);write_private(unrelated,unrelated_raw)
+        value=parsed(installer("install","--container",container,"--archive",archive,"--calendar",calendar))
+        installed=True
+        check("formal installation creates current user's private config and enabled persistent timer",
+              value["status"]=="installed" and value["timer"]==timer and Path(value["config"])==config_path
+              and stat.S_IMODE(config_path.stat().st_mode)==0o600
+              and text(command("systemctl","--user","is-enabled",timer))=="enabled"
+              and text(command("systemctl","--user","show",timer,"-p","Persistent","--value"))=="yes"
+              and text(command("systemctl","--user","show",timer,"-p","FragmentPath","--value"))==str(timer_path))
+        before=(config_path.read_bytes(),service_path.read_bytes(),timer_path.read_bytes())
+        deadline=time.monotonic()+130
+        while time.monotonic()<deadline:
+            files=list(archive.glob("daily-*.json"))
             sw=text(command("systemctl","--user","show",service,"-p","Result","-p","ExecMainStatus","-p","ExecMainStartTimestamp","-p","ExecMainExitTimestamp","-p","SubState",expect=None))
-            print("USER_BACKUP_TIMER_EVIDENCE",tw.replace("\n","; "),sw.replace("\n","; "),flush=True)
-            if output.exists() and "SubState=exited" in sw and "Result=success" in sw and "ExecMainStatus=0" in sw and any(line.startswith("LastTriggerUSec=") and line.partition("=")[2].strip() not in ("","n/a","0") for line in tw.splitlines()):
-                command("systemctl","--user","stop",timer,service,expect=None)
-                check("actual user timer triggered real rootless backup and strict verifier",True)
-                return json.loads(output.read_bytes()),True
-            # Do not terminate a running backup or start a second overlapping archive operation.
-            command("systemctl","--user","stop",timer,expect=None)
-            if "SubState=running" in sw or "SubState=start" in sw:
-                raise RuntimeError("transient backup service still running; no overlapping fallback")
-            command("systemctl","--user","stop",service,expect=None)
-        print("BACKUP_TIMER_BLOCKED","actual user timer did not produce verified success",flush=True)
-    else:print("BACKUP_TIMER_BLOCKED","no existing user manager; not enabled",flush=True)
-    phase=parsed(pod("exec",container,"python","-B","/app/taskpool.py","upgrade-control","status"))["phase"]
-    if phase!="running":raise RuntimeError("source not running normally, no fallback")
-    # If an uncertain timer receipt created the tag, verify and use that exact archive rather than overwrite.
-    if (archive/(tag+".json")).is_file():
-        report=run_json(ROOT,ROOT/"ops/verify-backup.py","--archive",archive,"--tag",tag)
-        if report["head"]!=head or report["configuration"]!="complete" or report["service_files"]!=2:
-            raise RuntimeError("existing uncertain timer archive does not verify")
-        return {"head":head,"tag":tag,"files":report["files"],"tls_files":report["service_files"],"manifest_sha256":sha_file(archive/(tag+".json"))},False
-    print("DIRECT_BACKUP_FALLBACK","separate direct local entrypoint, not timer acceptance",flush=True)
-    return private_backup(container,archive,"rootless-direct-fallback",head,root/"direct-result.json"),False
+            if len(files)==1 and "SubState=dead" in sw and "Result=success" in sw and "ExecMainStatus=0" in sw and "ExecMainExitTimestamp=" in sw:break
+            if "Result=exit-code" in sw:raise RuntimeError("formal installed timer backup service failed")
+            time.sleep(0.5)
+        else:raise RuntimeError("formal installed timer did not produce confirmed backup within 130 seconds")
+        tw=text(command("systemctl","--user","show",timer,"-p","LastTriggerUSec","-p","Result","-p","ActiveState","-p","Persistent"))
+        print("FORMAL_USER_BACKUP_TIMER_EVIDENCE",tw.replace("\n","; "),sw.replace("\n","; "),flush=True)
+        tag=files[0].stem;report=run_json(ROOT,ROOT/"ops/verify-backup.py","--archive",archive,"--tag",tag)
+        check("actual installed persistent user timer triggers existing production backup and strict verifier",
+              any(line.startswith("LastTriggerUSec=") and line.partition("=")[2].strip() not in ("","n/a","0") for line in tw.splitlines())
+              and "Persistent=yes" in tw and report["head"]==head and report["service_files"]==2 and report["configuration"]=="complete")
+        receipt={"head":report["head"],"tag":tag,"files":report["files"],"tls_files":report["service_files"],
+                 "manifest_sha256":sha_file(files[0])}
+        repeated=parsed(installer("install","--container",container,"--archive",archive,"--calendar",calendar))
+        check("same formal configuration repeats idempotently without rewriting files",
+              repeated["status"]=="already-configured" and before==(config_path.read_bytes(),service_path.read_bytes(),timer_path.read_bytes()))
+        conflict=installer("install","--container",container,"--archive",archive,"--calendar","*-*-* 03:30:00 Asia/Hong_Kong",expect=None)
+        check("different existing calendar configuration is rejected without overwriting units",
+              conflict.returncode!=0 and before==(config_path.read_bytes(),service_path.read_bytes(),timer_path.read_bytes()))
+        # Synthetic wrong-ID control only; restore the exact configuration before the timer unit is used.
+        value=json.loads(before[0]);value["container_id"]="0"*64
+        config_path.write_bytes(json.dumps(value).encode())
+        try:
+            wrong_id=installer("run","--config",config_path,expect=None)
+            check("pinned container identity change rejects backup without new archive",
+                  wrong_id.returncode!=0 and len(list(archive.glob("daily-*.json")))==1)
+        finally:config_path.write_bytes(before[0])
+        # Deliberately omit a synthetic certificate from the *next* snapshot only.
+        # TLS process already loaded its cert; restore original bytes immediately after the negative test.
+        cert=source/".state/tls/cert-v2.pem";held=cert.with_name("synthetic-cert-held")
+        cert.rename(held)
+        try:
+            failed=command("systemctl","--user","start",service,expect=None,timeout=120)
+            state=text(command("systemctl","--user","show",service,"-p","Result","-p","ExecMainStatus"))
+            newfiles=[p for p in archive.glob("daily-*.json") if p.stem!=tag]
+            check("actual strict verifier failure is visible as failed user service, not success",
+                  failed.returncode!=0 and "Result=exit-code" in state and "ExecMainStatus=1" in state
+                  and len(newfiles)==1 and json.loads(newfiles[0].read_bytes())["tls_backup"]["status"]=="incomplete"
+                  and sha_file(archive/(tag+".json"))==receipt["manifest_sha256"])
+            logs=text(command("journalctl","--user","--user-unit",service,"--no-pager","-n","30",expect=None))
+            check("failed strict verification reports original attempt tag and no false successful receipt",
+                  "Backup not confirmed" in logs and newfiles[0].stem in logs and "Backup succeeded: tag="+newfiles[0].stem not in logs)
+            print("FORMAL_STRICT_VERIFIER_REJECTION",state.replace("\n","; "),"failed_tag",newfiles[0].stem,flush=True)
+        finally:held.rename(cert)
+        removed=parsed(installer("uninstall","--container",container))
+        installed=False
+        check("formal uninstall stops/removes only its own units, preserves all snapshots and unrelated container/unit",
+              removed["status"]=="uninstalled" and removed["archive_retained"] is True
+              and not config_path.exists() and not service_path.exists() and not timer_path.exists()
+              and unrelated.read_bytes()==unrelated_raw and pod("container","exists",sentinel,expect=None).returncode==0
+              and len(list(archive.glob("daily-*.json")))==2 and sha_file(archive/(tag+".json"))==receipt["manifest_sha256"])
+        return receipt,True
+    finally:
+        if installed:
+            installer("uninstall","--container",container,expect=None)
+        unrelated.unlink(missing_ok=True);command("systemctl","--user","daemon-reload",expect=None)
+        clean(sentinel)
+
+def fresh_optional(root):
+    # Independently exercise the ordinary fresh installer with the archive opt-in.
+    suffix=os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]
+    name="relay-fresh-backup-"+suffix;volume=name+"-data";archive=root/"fresh-archive";archive.mkdir(mode=0o700)
+    password=root/"fresh-password";write_private(password,PASSWORD.encode())
+    env={**os.environ,"AR_NAME":name,"AR_VOLUME":volume,"AR_PORT":str(free_port()),
+         "AR_TLS_NAME":"localhost","AR_BACKUP_DIR":str(archive),"AR_PASSWORD_FILE":str(password)}
+    try:
+        result=subprocess.run(["sh",str(ROOT/"ops/fresh-install.sh"),"127.0.0.1"],cwd=ROOT,env=env,capture_output=True,timeout=300)
+        if result.returncode:raise RuntimeError("actual optional fresh install failed: "+result.stderr.decode("utf-8",errors="replace")[-1500:])
+        check("ordinary fresh-install opt-in creates actual running rootless container with private archive",
+              text(pod("inspect","--format","{{.State.Running}}",name))=="true" and archive.stat().st_uid==os.getuid())
+        # Far-future fixture calendar avoids an unnecessary second backup; actual timer is tested above.
+        if user_manager():
+            config=parsed(installer("install","--container",name,"--archive",archive,"--calendar","2099-01-01 00:00:00 UTC"))
+            check("formal backup installer accepts real named-volume fresh deployment and explicit private bind",config["status"]=="installed")
+            parsed(installer("uninstall","--container",name))
+        else:raise RuntimeError("fresh deployment exists but no actual user manager")
+    finally:
+        password.unlink(missing_ok=True);clean(name)
+        pod("volume","rm",volume,expect=None)
 
 def run():
     if not PODMAN or os.getuid()==0 or os.environ.get("CONTAINER_HOST"):raise RuntimeError("ordinary local Podman required")
@@ -222,7 +297,8 @@ def run():
           inside["uid"]==10001 and inside["hashes"]=={name:sha_file(ROOT/"dist"/name) for name in ("task-pool-local.zip","taskpool-ai-client.zip")})
     print("ROOTLESS_IMAGE_PACKAGES",json.dumps(inside["hashes"]),flush=True)
     with tempfile.TemporaryDirectory(dir=parent,prefix="rootless-relay-") as temp:
-        root=Path(temp);source=root/"source";source.mkdir(mode=0o700)
+        root=Path(temp);fresh_optional(root)
+        source=root/"source";source.mkdir(mode=0o700)
         data=source/".state";data.mkdir(mode=0o700);archive=root/"archive";archive.mkdir(mode=0o700)
         mounts=[(data,"/app/.state","rw"),(archive,"/backup","rw")]
         brief=root/"brief.md";password=root/"admin-password";write_private(brief,b"synthetic deployment fixture\n");write_private(password,PASSWORD.encode())
@@ -268,7 +344,7 @@ def run():
             head=handoff["head"]
             check("source stopped task handoff not yet claimable by unrelated executor data read",
                   fetch(url,"/v1/artifact?"+urlencode({"path":path}),trust,tokens["worker-b"])[0]==404)
-            receipt,timer_ok=timed_backup(src_name,archive,head,root)
+            receipt,timer_ok=timed_backup(src_name,archive,head,root,source,image)
             tag=receipt["tag"];manifest_file=archive/(tag+".json");manifest=json.loads(manifest_file.read_bytes())
             check("strict actual backup manifest binds source handoff and exact sealed file",
                   receipt["head"]==head and receipt["manifest_sha256"]==sha_file(manifest_file)
