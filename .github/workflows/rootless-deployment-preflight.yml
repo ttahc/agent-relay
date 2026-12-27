@@ -7,7 +7,7 @@ permissions:
 jobs:
   host-capabilities:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -35,3 +35,9 @@ jobs:
       - name: Probe actual rootless engine and existing user timer without changing host security
         if: ${{ always() }}
         run: python -B tests/deployment/rootless_preflight.py
+      - name: Independently build fixed reference packages
+        if: ${{ always() }}
+        run: python -B build.py
+      - name: Actual rootless project image, user timer backup, and relocated container recovery
+        if: ${{ always() }}
+        run: python -B tests/deployment/verify_rootless_backup.py run
